@@ -3,6 +3,9 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\User;
+use App\Models\Kelas;
+use App\Models\Jadwal;
 
 class Guru extends Model
 {
@@ -23,7 +26,7 @@ class Guru extends Model
         return $this->belongsTo(User::class, 'user_id');
     }
 
-    public function homeroomClasses()
+    public function kelasWali()
     {
         return $this->hasMany(Kelas::class, 'wali_kelas_id');
     }
