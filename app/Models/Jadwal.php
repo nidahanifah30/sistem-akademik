@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Jadwal extends Model
 {
-    protected $table = 'jadwal';
+    protected $table = 'jadwals';
 
     protected $fillable = [
         'kelas_id',
@@ -29,17 +29,17 @@ class Jadwal extends Model
         return $this->belongsTo(Guru::class, 'guru_id');
     }
 
-    public function matapelajaran()
+    public function mataPelajaran()
     {
         return $this->belongsTo(MataPelajaran::class, 'mata_pelajaran_id');
     }
 
-    public function tahunajaran()
+    public function tahunAjaran()
     {
         return $this->belongsTo(TahunAjaran::class, 'tahun_ajaran_id');
     }
 
-    public function presensisiswa()
+    public function presensiSiswa()
     {
         return $this->hasMany(PresensiSiswa::class, 'jadwal_id');
     }

@@ -68,19 +68,19 @@
                         <div class="collapse " id="sidebarCrypto">
                             <ul class="nav flex-column">
                                 <li class="nav-item">
-                                    <a class="nav-link" href="crypto-index.html">Data Siswa</a>
+                                    <a class="nav-link" href="{{ route('admin.student.index') }}">Data Siswa</a>
                                 </li><!--end nav-item-->
                                 <li class="nav-item">
-                                    <a class="nav-link" href="crypto-exchange.html">Data Guru</a>
+                                    <a class="nav-link" href="{{ route('admin.teacher.index') }}">Data Guru</a>
                                 </li><!--end nav-item-->
                                 <li class="nav-item">
-                                    <a class="nav-link" href="crypto-wallet.html">Data Kelas</a>
+                                    <a class="nav-link" href="{{ route('admin.class.index') }}">Data Kelas</a>
                                 </li><!--end nav-item-->
                                 <li class="nav-item">
-                                    <a class="nav-link" href="crypto-news.html">Mata Pelajaran</a>
+                                    <a class="nav-link" href="{{ route('admin.subject.index') }}">Mata Pelajaran</a>
                                 </li><!--end nav-item-->
                                 <li class="nav-item">
-                                    <a class="nav-link" href="crypto-ico.html">Tahun Ajaran</a>
+                                    <a class="nav-link" href="{{ route('admin.academic-year.index') }}">Tahun Ajaran</a>
                                 </li><!--end nav-item-->
                             </ul><!--end nav-->
                         </div><!--end sidebarCrypto-->
@@ -96,7 +96,7 @@
                         <div class="collapse " id="sidebarProjects">
                             <ul class="nav flex-column">
                                 <li class="nav-item">
-                                    <a class="nav-link" href="projects-index.html">Jadwal Pelajaran</a>
+                                    <a class="nav-link" href="{{ route('admin.schedule.index') }}">Jadwal Pelajaran</a>
                                 </li><!--end nav-item-->
                             </ul><!--end nav-->
                         </div><!--end sidebarProjects-->

@@ -20,12 +20,12 @@ class Kelas extends Model
         return $this->hasMany(Siswa::class, 'kelas_id');
     }
 
-    public function walikelas()
+    public function waliKelas()
     {
         return $this->belongsTo(Guru::class, 'wali_kelas_id');
     }
 
-    public function tahunajaran()
+    public function tahunAjaran()
     {
         return $this->belongsTo(TahunAjaran::class, 'tahun_ajaran_id');
     }

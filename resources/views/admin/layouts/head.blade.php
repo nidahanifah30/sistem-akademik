@@ -14,6 +14,13 @@ App favicon
 <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 <!-- App favicon -->
 <link rel="shortcut icon" href="{{ asset('admin/images/favicon.ico') }}">
+
+<!-- datatable css -->
+<link href="{{ asset('admin/plugins/datatables/datatable.css') }}" rel="stylesheet" type="text/css" />
+
+<!-- ui-cards css -->
+<link href="{{ asset('admin/plugins/prettify/prettify.css') }}" rel="stylesheet" type="text/css" />
+
 <!-- App css -->
 <link href="{{ asset('admin/css/bootstrap.min.css') }}" rel="stylesheet" type="text/css" />
 <link href="{{ asset('admin/css/icons.min.css') }}" rel="stylesheet" type="text/css" />

@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Siswa extends Model
 {
-    protected $table = 'siswa';
+    protected $table = 'siswas';
 
     protected $fillable = [
         'user_id',
@@ -34,12 +34,12 @@ class Siswa extends Model
         return $this->belongsTo(User::class, 'user_id');
     }
 
-    public function Kelas()
+    public function kelas()
     {
         return $this->belongsTo(Kelas::class, 'kelas_id');
     }
 
-    public function presensisiswa()
+    public function presensiSiswa()
     {
         return $this->hasMany(PresensiSiswa::class, 'siswa_id');
     }

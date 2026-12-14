@@ -23,9 +23,9 @@ class PresensiSiswa extends Model
         ];
     }
 
-    public function kelas()
+    public function siswa()
     {
-        return $this->belongsTo(Kelas::class, 'siswa_id');
+        return $this->belongsTo(Siswa::class, 'siswa_id');
     }
 
     public function jadwal()

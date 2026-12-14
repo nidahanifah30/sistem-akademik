@@ -208,117 +208,212 @@
             </div>
         </section><!--======  End Achievement Section  ======-->
         <!--======  Start Process Section  ======-->
-        <section class="bizzen-proces_one py-5 py-xl-0 my-xl-0">
+        <style>
+            .academic-process-section {
+                padding: 88px 0;
+                background: #f5f8fb;
+            }
+
+            .academic-process-section .academic-process-intro {
+                position: sticky;
+                top: 110px;
+                padding-right: 28px;
+            }
+
+            .academic-process-section .academic-process-eyebrow {
+                display: inline-flex;
+                align-items: center;
+                gap: 9px;
+                margin-bottom: 16px;
+                color: #1c987f;
+                font-size: 12px;
+                font-weight: 700;
+                letter-spacing: 1.5px;
+                text-transform: uppercase;
+            }
+
+            .academic-process-section .academic-process-eyebrow::before {
+                width: 23px;
+                height: 2px;
+                background: currentColor;
+                content: "";
+            }
+
+            .academic-process-section .academic-process-intro h2 {
+                margin: 0 0 16px;
+                color: #142c4e;
+                font-size: clamp(29px, 3.2vw, 40px);
+                font-weight: 700;
+                letter-spacing: -1px;
+                line-height: 1.2;
+            }
+
+            .academic-process-section .academic-process-intro p {
+                margin: 0;
+                color: #708096;
+                font-size: 15px;
+                line-height: 1.8;
+            }
+
+            .academic-process-section .academic-process-list {
+                overflow: hidden;
+                border: 1px solid #e5ebf1;
+                border-radius: 14px;
+                background: #fff;
+                box-shadow: 0 14px 40px rgba(20, 44, 78, .05);
+            }
+
+            .academic-process-section .academic-process-item {
+                display: grid;
+                grid-template-columns: 48px minmax(0, 1fr);
+                gap: 20px;
+                align-items: start;
+                padding: 27px 30px;
+            }
+
+            .academic-process-section .academic-process-item + .academic-process-item {
+                border-top: 1px solid #edf1f5;
+            }
+
+            .academic-process-section .academic-process-number {
+                display: grid;
+                width: 42px;
+                height: 42px;
+                place-items: center;
+                border-radius: 12px;
+                background: #e8f5f2;
+                color: #168a75;
+                font-size: 13px;
+                font-weight: 700;
+            }
+
+            .academic-process-section .academic-process-role {
+                display: block;
+                margin: 1px 0 6px;
+                color: #748399;
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+            }
+
+            .academic-process-section .academic-process-item h3 {
+                margin: 0 0 7px;
+                color: #142c4e;
+                font-size: 18px;
+                font-weight: 700;
+                line-height: 1.4;
+            }
+
+            .academic-process-section .academic-process-item p {
+                max-width: 580px;
+                margin: 0;
+                color: #708096;
+                font-size: 14px;
+                line-height: 1.75;
+            }
+
+            .academic-process-section .academic-process-link {
+                display: inline-flex;
+                align-items: center;
+                gap: 9px;
+                margin: 19px 0 0 68px;
+                color: #176f86;
+                font-size: 13px;
+                font-weight: 700;
+                text-decoration: none;
+            }
+
+            .academic-process-section .academic-process-link:hover {
+                color: #168a75;
+            }
+
+            @media (max-width: 991.98px) {
+                .academic-process-section {
+                    padding: 68px 0;
+                }
+
+                .academic-process-section .academic-process-intro {
+                    position: static;
+                    padding-right: 0;
+                    margin-bottom: 30px;
+                }
+            }
+
+            @media (max-width: 575.98px) {
+                .academic-process-section {
+                    padding: 55px 0;
+                }
+
+                .academic-process-section .academic-process-item {
+                    grid-template-columns: 38px minmax(0, 1fr);
+                    gap: 14px;
+                    padding: 22px 18px;
+                }
+
+                .academic-process-section .academic-process-number {
+                    width: 36px;
+                    height: 36px;
+                    border-radius: 10px;
+                }
+
+                .academic-process-section .academic-process-item h3 {
+                    font-size: 16px;
+                }
+
+                .academic-process-section .academic-process-item p {
+                    font-size: 13px;
+                }
+
+                .academic-process-section .academic-process-link {
+                    margin-left: 52px;
+                }
+            }
+        </style>
+        <section class="academic-process-section">
             <div class="container">
-                <div class="row align-items-center">
-                    <div class="col-xl-4 col-lg-12">
-                        <!--=== Section Title ===-->
-                        <div class="section-title mb-5 mb-xl-0">
-                            <span class="sub-title" data-aos="fade-down" data-aos-duration="1000">ALUR SISTEM AKADEMIK</span>
-                            <h2 class="text-anm">Mendukung Pengelolaan Akademik Melalui Tiga Tahapan</h2>
+                <div class="row align-items-start">
+                    <div class="col-lg-5">
+                        <div class="academic-process-intro">
+                            <span class="academic-process-eyebrow">Alur Sistem Akademik</span>
+                            <h2>Mendukung pengelolaan akademik melalui tiga tahapan</h2>
+                            <p>Informasi dan aktivitas sekolah tersusun lebih terarah, dari pengelolaan data hingga pemantauan hasil belajar siswa.</p>
                         </div>
                     </div>
-                    <div class="col-xl-4 col-md-6">
-                        <!--=== Section Title ===-->
-                        <div class="bizzen-work-list">
-                            <div class="bizzen-process-item style-one" data-aos="fade-up" data-aos-duration="1000">
-                                <div class="number">
-                                    01 – Pengelolaan Data Akademik
+                    <div class="col-lg-7">
+                        <div class="academic-process-list" aria-label="Tahapan pengelolaan akademik">
+                            <article class="academic-process-item">
+                                <span class="academic-process-number" aria-hidden="true">01</span>
+                                <div>
+                                    <span class="academic-process-role">Administrasi sekolah</span>
+                                    <h3>Pengelolaan data akademik</h3>
+                                    <p>Admin mengelola data siswa, guru, kelas, mata pelajaran, dan tahun ajaran sebagai dasar kegiatan akademik.</p>
                                 </div>
-                                <div class="content">
-                                    <h4>Admin mengelola data siswa, guru, kelas, mata pelajaran, dan tahun ajaran sebagai dasar penyelenggaraan kegiatan akademik.</h4>
+                            </article>
+                            <article class="academic-process-item">
+                                <span class="academic-process-number" aria-hidden="true">02</span>
+                                <div>
+                                    <span class="academic-process-role">Kegiatan belajar mengajar</span>
+                                    <h3>Pelaksanaan pembelajaran</h3>
+                                    <p>Guru melaksanakan pembelajaran, mengelola jadwal, dan mencatat kehadiran siswa dalam kegiatan belajar.</p>
                                 </div>
-                            </div>
-                            <div class="bizzen-process-item style-one" data-aos="fade-up" data-aos-duration="1200">
-                                <div class="number">
-                                    02 – Pelaksanaan Pembelajaran
+                            </article>
+                            <article class="academic-process-item">
+                                <span class="academic-process-number" aria-hidden="true">03</span>
+                                <div>
+                                    <span class="academic-process-role">Pemantauan perkembangan</span>
+                                    <h3>Evaluasi hasil belajar</h3>
+                                    <p>Guru mengelola penilaian, sementara siswa dapat melihat informasi hasil belajar dan laporan akademik.</p>
                                 </div>
-                                <div class="content">
-                                    <h4>Guru melaksanakan kegiatan pembelajaran, mengelola jadwal, serta melakukan pencatatan kehadiran siswa.</h4>
-                                </div>
-                            </div>
-                            <div class="bizzen-process-item style-one" data-aos="fade-up" data-aos-duration="1400">
-                                <div class="number">
-                                    03 – Evaluasi Hasil Belajar
-                                </div>
-                                <div class="content">
-                                    <h4>Guru mengelola nilai siswa, sedangkan siswa dapat mengakses informasi hasil belajar dan laporan akademik.</h4>
-                                </div>
-                            </div>
+                            </article>
                         </div>
-                    </div>
-                    <div class="col-xl-4 col-md-6">
-                        <!--=== Text Box ===-->
-                        <div class="text-box mt-5 mt-md-0" data-aos="fade-up" data-aos-duration="1600">
-                            <span>Satu Platform untuk Mendukung Pengelolaan Akademik</span>
-                        </div>
+                        <a href="{{ route('academic') }}" class="academic-process-link">
+                            Lihat layanan akademik <i class="far fa-arrow-right" aria-hidden="true"></i>
+                        </a>
                     </div>
                 </div>
             </div>
         </section><!--======  End Process Section  ======-->
-        <!--====== Start Project Section ======-->
-        <section class="bizzen-project-sec pt-120 pb-90">
-            <div class="container">
-                <div class="row justify-content-center">
-                    <div class="col-xl-7 col-lg-10">
-                        <!--=== Section Title ===-->
-                        <div class="section-title text-center mb-60">
-                            <span class="sub-title" data-aos="fade-down" data-aos-duration="1000">Case Studies</span>
-                            <h2 class="text-anm">Lead with Confidence And Full Control</h2>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-lg-12">
-                        <!--=== Bizzen Project List ===-->
-                        <div class="bizzen-project-list">
-                            <!--=== Bizzen Project Item ===-->
-                            <div class="bizzen-project-item style-one mb-30">
-                                <div class="project-inner bg_cover" style="background-image: url({{ asset('landing/images/home-one/project/project-img1.jpg') }});">
-                                    <div class="content">
-                                        <span class="sub-title">TECHNOLOGY</span>
-                                        <h4 class="title"><a href="project-details.html">Estate planning is the process of arranging</a></h4>
-                                        <p>Our mission is to empowers businesses off our all size  thrive in an businesses ever changing marketplaces. In dynamicis business environment, the key to success lies. </p>
-                                        <div class="tag-button">
-                                            <a href="#" class="theme-btn style-two">Corporate</a>
-                                            <a href="#" class="theme-btn style-two">Marketing</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <!--=== Bizzen Project Item ===-->
-                            <div class="bizzen-project-item style-one mb-30">
-                                <div class="project-inner bg_cover" style="background-image: url({{ asset('landing/images/home-one/project/project-img2.jpg') }});">
-                                    <div class="content">
-                                        <span class="sub-title">CONSULTING</span>
-                                        <h4 class="title"><a href="project-details.html">Transformed a consulting firm’s lead pipeline</a></h4>
-                                        <p>Our mission is to empowers businesses off our all size  thrive in an businesses ever changing marketplaces. In dynamicis business environment, the key to success lies. </p>
-                                        <div class="tag-button">
-                                            <a href="#" class="theme-btn style-two">Startup</a>
-                                            <a href="#" class="theme-btn style-two">Marketing</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <!--=== Bizzen Project Item ===-->
-                            <div class="bizzen-project-item style-one mb-30">
-                                <div class="project-inner bg_cover" style="background-image: url({{ asset('landing/images/home-one/project/project-img3.jpg') }});">
-                                    <div class="content">
-                                        <span class="sub-title">Branding</span>
-                                        <h4 class="title"><a href="project-details.html">Prime strategy creative solutions group</a></h4>
-                                        <p>Our mission is to empowers businesses off our all size  thrive in an businesses ever changing marketplaces. In dynamicis business environment, the key to success lies. </p>
-                                        <div class="tag-button">
-                                            <a href="#" class="theme-btn style-two">Corporate</a>
-                                            <a href="#" class="theme-btn style-two">Finance</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section><!--====== End Project Section ======-->
         <!--====== Start Team Section ======-->
         <section class="bizzen-team_one pt-115 p-r z-1">
             <div class="team-bg bg_cover" style="background-image: url({{ asset('landing/images/home-one/bg/team-bg.jpg') }});"></div>

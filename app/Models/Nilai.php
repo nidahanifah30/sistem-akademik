@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Nilai extends Model
 {
-    protected $table = 'nilai';
+    protected $table = 'nilais';
 
     protected $fillable = [
         'siswa_id',
@@ -30,9 +30,9 @@ class Nilai extends Model
         ];
     }
 
-    public function kelas()
+    public function siswa()
     {
-        return $this->belongsTo(Kelas::class, 'siswa_id');
+        return $this->belongsTo(Siswa::class, 'siswa_id');
     }
 
     public function jadwal()
