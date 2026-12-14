@@ -48,4 +48,21 @@ class Siswa extends Model
     {
         return $this->hasMany(Nilai::class, 'siswa_id');
     }
+
+    public function tagihanSpp()
+    {
+        return $this->hasMany(TagihanSpp::class, 'siswa_id');
+    }
+
+    public function pembayaranSpp()
+    {
+        return $this->hasManyThrough(
+            PembayaranSpp::class,
+            TagihanSpp::class,
+            'siswa_id',
+            'tagihan_spp_id',
+            'id',
+            'id'
+        );
+    }
 }

@@ -15,18 +15,14 @@ return new class extends Migration
             $table->id();
             $table->string('nama_kelas');
             $table->enum('tingkat', ['X', 'XI', 'XII']);
-
             $table->foreignId('wali_kelas_id')
                 ->nullable()
                 ->constrained('guru')
                 ->nullOnDelete();
-
             $table->foreignId('tahun_ajaran_id')
                 ->constrained('tahun_ajaran')
                 ->restrictOnDelete();
-
             $table->unique(['nama_kelas', 'tahun_ajaran_id']);
-
             $table->timestamps();
         });
     }

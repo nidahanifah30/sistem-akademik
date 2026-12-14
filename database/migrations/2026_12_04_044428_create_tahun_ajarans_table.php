@@ -18,9 +18,7 @@ return new class extends Migration
             $table->date('tanggal_mulai');
             $table->date('tanggal_selesai');
             $table->boolean('status_aktif')->default(false);
-
             $table->unique(['nama_tahun_ajaran', 'semester']);
-
             $table->timestamps();
         });
     }

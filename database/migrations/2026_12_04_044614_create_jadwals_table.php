@@ -13,23 +13,18 @@ return new class extends Migration
     {
         Schema::create('jadwal', function (Blueprint $table) {
             $table->id();
-
             $table->foreignId('kelas_id')
                 ->constrained('kelas')
                 ->restrictOnDelete();
-
             $table->foreignId('guru_id')
                 ->constrained('guru')
                 ->restrictOnDelete();
-
             $table->foreignId('mata_pelajaran_id')
                 ->constrained('mata_pelajaran')
                 ->restrictOnDelete();
-
             $table->foreignId('tahun_ajaran_id')
                 ->constrained('tahun_ajaran')
                 ->restrictOnDelete();
-
             $table->enum('hari', [
                 'Senin',
                 'Selasa',
@@ -38,11 +33,9 @@ return new class extends Migration
                 'Jumat',
                 'Sabtu'
             ]);
-
             $table->time('jam_mulai');
             $table->time('jam_selesai');
             $table->string('ruangan')->nullable();
-
             $table->timestamps();
         });
     }

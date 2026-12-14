@@ -13,26 +13,19 @@ return new class extends Migration
     {
         Schema::create('nilai', function (Blueprint $table) {
             $table->id();
-
             $table->foreignId('siswa_id')
                 ->constrained('siswa')
                 ->restrictOnDelete();
-
             $table->foreignId('jadwal_id')
                 ->constrained('jadwal')
                 ->restrictOnDelete();
-
             $table->decimal('nilai_tugas', 5, 2)->nullable();
             $table->decimal('nilai_uts', 5, 2)->nullable();
             $table->decimal('nilai_uas', 5, 2)->nullable();
             $table->decimal('nilai_akhir', 5, 2)->nullable();
-
             $table->string('nilai_huruf', 2)->nullable();
-
             $table->boolean('status_publikasi')->default(false);
-
             $table->unique(['siswa_id', 'jadwal_id']);
-
             $table->timestamps();
         });
     }

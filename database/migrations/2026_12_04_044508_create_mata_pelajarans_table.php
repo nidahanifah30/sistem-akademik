@@ -17,7 +17,6 @@ return new class extends Migration
             $table->string('nama_mapel');
             $table->text('deskripsi')->nullable();
             $table->unsignedInteger('jumlah_jam');
-
             $table->timestamps();
         });
     }

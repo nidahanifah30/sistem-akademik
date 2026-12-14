@@ -13,28 +13,21 @@ return new class extends Migration
     {
         Schema::create('presensi_siswa', function (Blueprint $table) {
             $table->id();
-
             $table->foreignId('siswa_id')
                 ->constrained('siswa')
                 ->restrictOnDelete();
-
             $table->foreignId('jadwal_id')
                 ->constrained('jadwal')
                 ->restrictOnDelete();
-
             $table->date('tanggal');
-
             $table->enum('status_kehadiran', [
                 'hadir',
                 'izin',
                 'sakit',
                 'alpa'
             ]);
-
             $table->text('keterangan')->nullable();
-
             $table->unique(['siswa_id', 'jadwal_id', 'tanggal']);
-
             $table->timestamps();
         });
     }

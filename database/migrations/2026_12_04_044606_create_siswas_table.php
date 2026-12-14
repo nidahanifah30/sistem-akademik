@@ -13,16 +13,13 @@ return new class extends Migration
     {
         Schema::create('siswa', function (Blueprint $table) {
             $table->id();
-
             $table->foreignId('user_id')
                 ->unique()
                 ->constrained('users')
                 ->cascadeOnDelete();
-
             $table->foreignId('kelas_id')
                 ->constrained('kelas')
                 ->restrictOnDelete();
-
             $table->string('nis')->unique();
             $table->string('nisn')->unique();
             $table->string('nama');
@@ -32,7 +29,6 @@ return new class extends Migration
             $table->text('alamat')->nullable();
             $table->string('no_telepon', 20)->nullable();
             $table->year('tahun_masuk');
-
             $table->timestamps();
         });
     }

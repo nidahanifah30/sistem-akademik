@@ -42,18 +42,10 @@
                     <li class="menu-label mt-0 text-primary font-12 fw-semibold">MENU UTAMA<br><span class="font-10 text-secondary fw-normal">Unique Dashboard</span></li>                    
                     <!-- DASHBOARD -->
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ route('admin.dashboard') }}" data-bs-toggle="collapse" role="button"
-                            aria-expanded="false" aria-controls="sidebarAnalytics">
+                        <a class="nav-link" href="{{ route('admin.dashboard') }}">
                             <i class="ti ti-home menu-icon"></i>
                             <span>Dashboard</span>
                         </a>
-                        <div class="collapse " id="sidebarAnalytics">
-                            <ul class="nav flex-column">
-                                <li class="nav-item">
-                                    <a class="nav-link" href="{{ route('admin.dashboard') }}">Dashboard</a>
-                                </li><!--end nav-item-->
-                            </ul><!--end nav-->
-                        </div><!--end sidebarAnalytics-->
                     </li><!--end nav-item-->
 
                     <!-- MANAJEMEN DATA -->
