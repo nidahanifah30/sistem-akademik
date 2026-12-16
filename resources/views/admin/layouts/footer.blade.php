@@ -1,4 +1,5 @@
 <!-- Footer Start -->
+@include('shared.school-map')
 <footer class="footer text-center text-sm-start">
     &copy; <script>
         document.write(new Date().getFullYear())

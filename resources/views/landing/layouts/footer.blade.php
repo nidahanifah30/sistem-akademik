@@ -9,7 +9,7 @@
                     <div class="footer-widget footer-about-widget pt-100" data-aos="fade-up" data-aos-duration="800">
                         <div class="widget-content">
                             <div class="footer-logo mb-20">
-                                <a href="{{ route('home') }}"><img src="{{ asset('landing/images/home-one/logo/logo-white.png') }}" alt="Logo EduSchool"></a>
+                                <a href="{{ route('home') }}"><img src="{{ asset('landing/images/home-one/logo/logo-sistem.png') }}" alt="Logo EduSchool"></a>
                             </div>
                             <p class="mb-20">EduSchool merupakan sistem informasi akademik berbasis web yang membantu pengelolaan data akademik serta memudahkan guru dan siswa dalam mengakses informasi sekolah.</p>
                             <form>
@@ -76,6 +76,7 @@
             </div>
         </div>
     </div>
+    @include('shared.school-map')
     <!--=== Copyright Area ===-->
     <div class="copyright-area">
         <div class="container">

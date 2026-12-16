@@ -7,37 +7,21 @@
                 <div class="page-title-box">
                     <div class="float-end">
                         <ol class="breadcrumb">
-                            <li class="breadcrumb-item"><a href="#">Unikit</a>
+                            <li class="breadcrumb-item"><a href="#">Sistem Akademik</a>
                             </li><!--end nav-item-->
                             <li class="breadcrumb-item"><a href="#">Dashboard</a>
                             </li><!--end nav-item-->
-                            <li class="breadcrumb-item active">Analytics</li>
+                            <li class="breadcrumb-item active">Admin</li>
                         </ol>
                     </div>
-                    <h4 class="page-title">Analytics</h4>
+                    <h4 class="page-title">Dashboard</h4>
                 </div><!--end page-title-box-->
             </div><!--end col-->
         </div>
         <!-- end page title end breadcrumb -->
         
         <div class="row">
-            <div class="col-md-6 col-lg-3">
-                <div class="card overflow-hidden">
-                    <div class="card-body">
-                        <div class="pt-3">
-                            <h3 class="text-dark text-center font-24 fw-bold line-height-lg">Unikit
-                            <br>Multi Application</h3>
-                            <div class="text-center text-muted font-16 fw-bold pt-3 pb-1">We Design and Develop Clean and High Quality Web Applications</div>
-                            
-                            <div class="text-center py-3 mb-3">
-                                <a href="#" class="btn btn-primary">Buy Now</a>
-                            </div>
-                            <img src="{{ asset('admin/images/small/business.png') }}" alt="" class="img-fluid px-3 mb-2">
-                        </div>
-                    </div><!--end card-body--> 
-                </div><!--end card-->                            
-            </div> <!--end col-->
-            <div class="col-lg-9">
+            <div class="col-lg-12">
                 <div class="row justify-content-center"> 
                     <div class="col-lg-3">
                         <div class="card overflow-hidden">
@@ -47,11 +31,8 @@
                                         <i class="ti ti-users font-36 align-self-center text-dark"></i>
                                     </div><!--end col-->
                                     <div class="col-12 ms-auto align-self-center">
-                                        <div id="dash_spark_1" class="mb-3"></div>
-                                    </div><!--end col-->
-                                    <div class="col-12 ms-auto align-self-center">
-                                        <h3 class="text-dark my-0 font-22 fw-bold">24000</h3>
-                                        <p class="text-muted mb-0 fw-semibold">Sessions</p>
+                                        <h3 class="text-dark my-0 font-22 fw-bold">{{ $totalSiswa }}</h3>
+                                        <p class="text-muted mb-0 fw-semibold">Total Siswa</p>
                                     </div><!--end col-->
                                 </div><!--end row-->
                             </div><!--end card-body--> 
@@ -62,17 +43,11 @@
                             <div class="card-body">
                                 <div class="row d-flex">
                                     <div class="col-3">
-                                        <i class="ti ti-clock font-36 align-self-center text-dark"></i>
-                                    </div><!--end col-->
-                                    <div class="col-auto ms-auto align-self-center">
-                                        <span class="badge badge-soft-success px-2 py-1 font-11">Active</span>
+                                        <i class="ti ti-user font-36 align-self-center text-dark"></i>
                                     </div><!--end col-->
                                     <div class="col-12 ms-auto align-self-center">
-                                        <div id="dash_spark_2" class="mb-3"></div>
-                                    </div><!--end col-->
-                                    <div class="col-12 ms-auto align-self-center">
-                                        <h3 class="text-dark my-0 font-22 fw-bold">00:18</h3>
-                                        <p class="text-muted mb-0 fw-semibold">Avg.Sessions</p>
+                                        <h3 class="text-dark my-0 font-22 fw-bold">{{ $totalGuru }}</h3>
+                                        <p class="text-muted mb-0 fw-semibold">Total Guru</p>
                                     </div><!--end col-->
                                 </div><!--end row-->
                             </div><!--end card-body--> 
@@ -83,14 +58,11 @@
                             <div class="card-body">
                                 <div class="row d-flex">
                                     <div class="col-3">
-                                        <i class="ti ti-activity font-36 align-self-center text-dark"></i>
+                                        <i class="ti ti-school font-36 align-self-center text-dark"></i>
                                     </div><!--end col-->
                                     <div class="col-12 ms-auto align-self-center">
-                                        <div id="dash_spark_3" class="mb-3"></div>
-                                    </div><!--end col-->
-                                    <div class="col-12 ms-auto align-self-center">
-                                        <h3 class="text-dark my-0 font-22 fw-bold">$2400</h3>
-                                        <p class="text-muted mb-0 fw-semibold">Bounce Rate</p>
+                                        <h3 class="text-dark my-0 font-22 fw-bold">{{ $totalKelas }}</h3>
+                                        <p class="text-muted mb-0 fw-semibold">Total Kelas</p>
                                     </div><!--end col-->
                                 </div><!--end row-->
                             </div><!--end card-body--> 
@@ -102,17 +74,11 @@
                             <div class="card-body">
                                 <div class="row d-flex">
                                     <div class="col-3">
-                                        <i class="ti ti-confetti font-36 align-self-center text-dark"></i>
-                                    </div><!--end col-->
-                                    <div class="col-auto ms-auto align-self-center">
-                                        <span class="badge badge-soft-danger px-2 py-1 font-11">-2%</span>
+                                        <i class="ti ti-book font-36 align-self-center text-dark"></i>
                                     </div><!--end col-->
                                     <div class="col-12 ms-auto align-self-center">
-                                        <div id="dash_spark_4" class="mb-3"></div>
-                                    </div><!--end col-->
-                                    <div class="col-12 ms-auto align-self-center">
-                                        <h3 class="text-dark my-0 font-22 fw-bold">85000</h3>
-                                        <p class="text-muted mb-0 fw-semibold">Goal Completions</p>
+                                        <h3 class="text-dark my-0 font-22 fw-bold">{{ $totalMapel }}</h3>
+                                        <p class="text-muted mb-0 fw-semibold">Mata Pelajaran</p>
                                     </div><!--end col-->
                                 </div><!--end row-->
                             </div><!--end card-body--> 
@@ -125,7 +91,7 @@
                             <div class="card-header">
                                 <div class="row align-items-center">
                                     <div class="col">                      
-                                        <h4 class="card-title">Audience Overview</h4>                      
+                                        <h4 class="card-title">Statistik Siswa</h4>                      
                                     </div><!--end col-->
                                     <div class="col-auto"> 
                                         <div class="dropdown">
@@ -158,196 +124,180 @@
                 <div class="card">
                     <div class="card-header">
                         <div class="row align-items-center">
-                            <div class="col">                      
-                                <h4 class="card-title">Browser Used & Traffic Reports</h4>                      
-                            </div><!--end col-->                                        
-                        </div>  <!--end row-->                                  
-                    </div><!--end card-header-->
+                            <div class="col">
+                                <h4 class="card-title">Siswa Terbaru</h4>
+                            </div>
+                            <div class="col-auto">
+                                <a href="#" class="btn btn-sm btn-primary">
+                                    Lihat Semua
+                                </a>
+                            </div>
+                        </div>
+                    </div>
                     <div class="card-body">
-                        <div class="table-responsive browser_users">
+                        <div class="table-responsive">
                             <table class="table table-hover mb-0">
                                 <thead class="thead-light">
                                     <tr>
-                                        <th class="border-top-0">Browser</th>
-                                        <th class="border-top-0">Sessions</th>
-                                        <th class="border-top-0">Bounce Rate</th>
-                                        <th class="border-top-0">Transactions</th>
-                                    </tr><!--end tr-->
+                                        <th>No</th>
+                                        <th>NIS</th>
+                                        <th>Nama Siswa</th>
+                                        <th>Kelas</th>
+                                    </tr>
                                 </thead>
                                 <tbody>
-                                    <tr>  
-                                        <td><img src="{{ asset('admin/images/logos/chrome.png') }}" alt="" height="20" class="me-2">Chrome</td> 
-                                        <td>10853<small class="text-muted">(52%)</small></td>                                   
-                                        <td> 52.80%</td>
-                                        <td>566<small class="text-muted">(92%)</small></td>
-                                    </tr><!--end tr-->     
-                                    <tr>                                                        
-                                        <td><img src="{{ asset('admin/images/logos/micro-edge.png') }}" alt="" height="20" class="me-2">Microsoft Edge</td>
-                                        <td>2545<small class="text-muted">(47%)</small></td>                                   
-                                        <td> 47.54%</td>
-                                        <td>498<small class="text-muted">(81%)</small></td>
-                                    </tr><!--end tr-->    
-                                    <tr>                                                        
-                                        <td><img src="{{ asset('admin/images/logos/in-explorer.png') }}" alt="" height="20" class="me-2">Internet-Explorer</td>
-                                        <td>1836<small class="text-muted">(38%)</small></td>                                   
-                                        <td> 41.12%</td>
-                                        <td>455<small class="text-muted">(74%)</small></td>
-                                    </tr><!--end tr-->    
-                                    <tr>                                                        
-                                        <td><img src="{{ asset('admin/images/logos/opera.png') }}" alt="" height="20" class="me-2">Opera</td>
-                                        <td>1958<small class="text-muted">(31%)</small></td>                                   
-                                        <td> 36.82%</td>
-                                        <td>361<small class="text-muted">(61%)</small></td>
-                                    </tr><!--end tr-->    
-                                    <tr>                                                        
-                                        <td><img src="{{ asset('admin/images/logos/chrome.png') }}" alt="" height="20" class="me-2">Chrome</td>
-                                        <td>10853<small class="text-muted">(52%)</small></td>                                   
-                                        <td> 52.80%</td>
-                                        <td>566<small class="text-muted">(92%)</small></td>
-                                    </tr><!--end tr-->                             
+                                    @forelse ($siswaTerbaru as $index => $siswa)
+                                        <tr>
+                                            <td>{{ $index + 1 }}</td>
+                                            <td>{{ $siswa->nis }}</td>
+                                            <td>{{ $siswa->nama }}</td>
+                                            <td>{{ $siswa->Kelas->nama_kelas ?? '-' }}</td>
+                                        </tr>
+                                    @empty
+                                        <tr>
+                                            <td colspan="4" class="text-center">
+                                                Belum ada data siswa.
+                                            </td>
+                                        </tr>
+                                    @endforelse
                                 </tbody>
-                            </table> <!--end table-->                                               
-                        </div><!--end /div--> 
-                    </div><!--end card-body--> 
-                </div><!--end card--> 
+                            </table>
+                        </div>
+                    </div>
+                </div>
                 <div class="card">
                     <div class="card-header">
                         <div class="row align-items-center">
-                            <div class="col">                      
-                                <h4 class="card-title">Browser Used & Traffic Reports</h4>                      
-                            </div><!--end col-->                                        
-                        </div>  <!--end row-->                                  
-                    </div><!--end card-header-->
+                            <div class="col">
+                                <h4 class="card-title">Informasi Guru</h4>
+                            </div>
+                            <div class="col-auto">
+                                <a href="#" class="btn btn-sm btn-primary">
+                                    Lihat Semua
+                                </a>
+                            </div>
+                        </div>
+                    </div>
                     <div class="card-body">
-                        <div class="table-responsive browser_users">
-                            <table class="table mb-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
                                 <thead class="thead-light">
                                     <tr>
-                                        <th class="border-top-0">Channel</th>
-                                        <th class="border-top-0">Sessions</th>
-                                        <th class="border-top-0">Prev.Period</th>
-                                        <th class="border-top-0">% Change</th>
-                                    </tr><!--end tr-->
+                                        <th>No</th>
+                                        <th>NIP</th>
+                                        <th>Nama Guru</th>
+                                        <th>Status</th>
+                                    </tr>
                                 </thead>
                                 <tbody>
-                                    <tr>                                                        
-                                        <td><a href="" class="text-primary">Organic search</a></td>
-                                        <td>10853<small class="text-muted">(52%)</small></td>
-                                        <td>566<small class="text-muted">(92%)</small></td>
-                                        <td> 52.80% <i class="fas fa-caret-up text-success font-16"></i></td>
-                                    </tr><!--end tr-->     
-                                    <tr>                                                        
-                                        <td><a href="" class="text-primary">Direct</a></td>
-                                        <td>2545<small class="text-muted">(47%)</small></td>
-                                        <td>498<small class="text-muted">(81%)</small></td>
-                                        <td> -17.20% <i class="fas fa-caret-down text-danger font-16"></i></td>
-                                        
-                                    </tr><!--end tr-->    
-                                    <tr>                                                        
-                                        <td><a href="" class="text-primary">Referal</a></td>
-                                        <td>1836<small class="text-muted">(38%)</small></td> 
-                                        <td>455<small class="text-muted">(74%)</small></td>
-                                        <td> 41.12% <i class="fas fa-caret-up text-success font-16"></i></td>
-                                        
-                                    </tr><!--end tr-->    
-                                    <tr>                                                        
-                                        <td><a href="" class="text-primary">Email</a></td>
-                                        <td>1958<small class="text-muted">(31%)</small></td> 
-                                        <td>361<small class="text-muted">(61%)</small></td>
-                                        <td> -8.24% <i class="fas fa-caret-down text-danger font-16"></i></td>
-                                    </tr><!--end tr-->    
-                                    <tr>                                                        
-                                        <td><a href="" class="text-primary">Social</a></td>
-                                        <td>1566<small class="text-muted">(26%)</small></td> 
-                                        <td>299<small class="text-muted">(49%)</small></td>
-                                        <td> 29.33% <i class="fas fa-caret-up text-success"></i></td>
-                                    </tr><!--end tr-->                            
+                                    @forelse ($guruTerbaru as $index => $guru)
+                                        <tr>
+                                            <td>{{ $index + 1 }}</td>
+                                            <td>{{ $guru->nip }}</td>
+                                            <td>{{ $guru->nama }}</td>
+                                            <td>
+                                                @if ($guru->status == 'aktif')
+                                                    <span class="badge badge-soft-success">Aktif</span>
+                                                @else
+                                                    <span class="badge badge-soft-danger">Nonaktif</span>
+                                                @endif
+                                            </td>
+                                        </tr>
+                                    @empty
+                                        <tr>
+                                            <td colspan="4" class="text-center">
+                                                Belum ada data guru.
+                                            </td>
+                                        </tr>
+                                    @endforelse
                                 </tbody>
-                            </table> <!--end table-->                                               
-                        </div><!--end /div-->
-                    </div><!--end card-body--> 
-                </div><!--end card--> 
+                            </table>
+                        </div>
+                    </div>
+                </div>
             </div> <!--end col--> 
             <div class="col-lg-4">
                 <div class="card">
                     <div class="card-header">
-                        <div class="row align-items-center">
-                            <div class="col">                      
-                                <h4 class="card-title">Sessions Device</h4>                      
-                            </div><!--end col-->
-                            <div class="col-auto"> 
-                                <div class="dropdown">
-                                    <a href="#" class="btn btn-sm btn-outline-light dropdown-toggle" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                        All<i class="las la-angle-down ms-1"></i>
-                                    </a>
-                                    <div class="dropdown-menu dropdown-menu-end">
-                                        <a class="dropdown-item" href="#">Purchases</a>
-                                        <a class="dropdown-item" href="#">Emails</a>
-                                    </div>
-                                </div>         
-                            </div><!--end col-->
-                        </div>  <!--end row-->                                  
-                    </div><!--end card-header-->
+                        <h4 class="card-title">Rekap Presensi Siswa</h4>
+                    </div>
                     <div class="card-body">
-                        <div class="text-center">
+                        <div class="text-center mb-3">
                             <div id="ana_device" class="apex-charts"></div>
-                            <h6 class="bg-light-alt py-3 px-2 mb-0">
-                                <i data-feather="calendar" class="align-self-center icon-xs me-1"></i>
-                                01 January 2020 to 31 December 2020
-                            </h6>
-                        </div>  
-                        <div class="table-responsive mt-2">
-                            <table class="table border-dashed mb-0">
-                                <thead>
-                                <tr>
-                                    <th>Device</th>
-                                    <th class="text-end">Sassions</th>
-                                    <th class="text-end">Day</th>
-                                    <th class="text-end">Week</th>
-                                </tr>
-                                </thead>
+                            <p class="text-muted mb-0">Rekap Kehadiran Siswa</p>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-borderless mb-0">
                                 <tbody>
-                                <tr>
-                                    <td>Dasktops</td>
-                                    <td class="text-end">1843</td>
-                                    <td class="text-end">-3</td>
-                                    <td class="text-end">-12</td>
-                                </tr>
-                                <tr>
-                                    <td>Tablets</td>
-                                    <td class="text-end">2543</td>
-                                    <td class="text-end">-5</td>
-                                    <td class="text-end">-2</td>                                                 
-                                </tr>
-                                <tr>
-                                    <td>Mobiles</td>
-                                    <td class="text-end">3654</td>
-                                    <td class="text-end">-5</td>
-                                    <td class="text-end">-6</td>
-                                </tr>
-                                
+                                    <tr>
+                                        <td>
+                                            <i class="fas fa-circle text-success me-2"></i>
+                                            Hadir
+                                        </td>
+                                        <td class="text-end fw-bold">{{ $jumlahHadir }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <i class="fas fa-circle text-info me-2"></i>
+                                            Izin
+                                        </td>
+                                        <td class="text-end fw-bold">{{ $jumlahIzin }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <i class="fas fa-circle text-warning me-2"></i>
+                                            Sakit
+                                        </td>
+                                        <td class="text-end fw-bold">{{ $jumlahSakit }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <i class="fas fa-circle text-danger me-2"></i>
+                                            Alpa
+                                        </td>
+                                        <td class="text-end fw-bold">{{ $jumlahAlpa }}</td>
+                                    </tr>
                                 </tbody>
-                            </table><!--end /table-->
-                        </div><!--end /div-->                                 
-                    </div><!--end card-body--> 
-                </div><!--end card--> 
+                            </table>
+                        </div>
+                    </div>
+                </div>
                 <div class="card">
+                    <div class="card-header">
+                        <h4 class="card-title">Tahun Ajaran Aktif</h4>
+                    </div>
                     <div class="card-body">
-                        <div class="d-flex">
-                            <h3 class="m-0 align-self-center fw-bold font-22">80</h3>
-                            <div class="d-block ms-3 align-self-center">
-                                <span class="badge bg-soft-primary px-2 py-1 font-11">Right now</span>
-                                <h5 class="my-2">Traffic Sources</h5>
-                                <p class="mb-2 text-muted">It is a long established fact that a reader will 
-                                    be of a page when looking at its layout.                                                
-                                </p>
-                                <a href="" class="btn btn-primary">Read More <i class="las la-arrow-right"></i></a>
+                        <div class="text-center mb-3">
+                            <i class="ti ti-calendar-event text-primary" style="font-size: 48px;"></i>
+                            @if ($tahunAjaranAktif)
+                                <h3 class="fw-bold mt-2 mb-1">
+                                    {{ $tahunAjaranAktif->nama_tahun_ajaran }}
+                                </h3>
+                                <p class="text-muted mb-0">Tahun Ajaran</p>
+                            @else
+                                <h5 class="fw-bold mt-2 mb-1">Belum Ditentukan</h5>
+                                <p class="text-muted mb-0">Belum ada tahun ajaran aktif</p>
+                            @endif
+                        </div>
+                        <div class="border-top pt-3">
+                            <div class="d-flex justify-content-between mb-3">
+                                <span class="text-muted">Semester</span>
+                                <span class="fw-semibold">
+                                    {{ $tahunAjaranAktif->semester ?? '-' }}
+                                </span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="text-muted">Status</span>
+                                @if ($tahunAjaranAktif)
+                                    <span class="badge badge-soft-success">Aktif</span>
+                                @else
+                                    <span class="badge badge-soft-danger">Belum Aktif</span>
+                                @endif
                             </div>
                         </div>
-                    </div><!--end card-body-->
-                </div><!--end card-->
+                    </div>
+                </div>
             </div> <!--end col-->
-            
         </div><!--end row-->
     </div><!-- container -->
 

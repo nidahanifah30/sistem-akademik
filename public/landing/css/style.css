@@ -4420,6 +4420,19 @@ label {
 .bizzen-team-item.style-one .member-image img {
   width: 100%;
 }
+.teacher-gallery .bizzen-team-item.style-one .member-image img {
+  width: 410px;
+  max-width: 410px;
+  height: 504px;
+  object-fit: cover;
+}
+@media (max-width: 1399.98px) {
+  .teacher-gallery .bizzen-team-item.style-one .member-image img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 410 / 504;
+  }
+}
 .bizzen-team-item.style-one .member-image .hover-content {
   position: absolute;
   top: 0;

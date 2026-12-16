@@ -11,9 +11,9 @@
                             <!--=== Hero Content ===-->
                             <div class="hero-content">
                                 <span class="sub-title" data-aos="fade-down" data-aos-duration="1000">SISTEM INFORMASI AKADEMIK SEKOLAH</span>
-                                <h1 class="text-anm">Mewujudkan Pengelolaan Akademik yang Lebih Mudah dan Terintegrasi</h1>
+                                <h1 class="text-anm">SELAMAT DATANG DI SISTEM AKADEMIK SMA PGRI SEMARANG</h1>
                                 <div class="hero-button" data-aos="fade-up" data-aos-duration="1400">
-                                    <a href="{{ route('about') }}" class="theme-btn style-one">KENALI EDUSCHOOL<i class="far fa-arrow-right"></i></a>
+                                    <a href="{{ route('about') }}" class="theme-btn style-one">KENALI SIAKAD<i class="far fa-arrow-right"></i></a>
                                 </div>
                             </div>
                         </div>
@@ -21,7 +21,7 @@
                             <!--=== Text Box ===-->
                             <div class="text-box mb-5 mb-xl-0" data-aos="fade-up" data-aos-duration="1000">
                                 <h4>Informasi Akademik Terpadu</h4>
-                                <p>Akses informasi akademik sekolah dengan lebih mudah. EduSchool membantu guru dan siswa memperoleh informasi terkait kegiatan pembelajaran, jadwal, kehadiran, dan hasil belajar dalam satu platform.</p>
+                                <p>Platform informasi dan pengelolaan akademik sekolah yang terintegrasi untuk mendukung kegiatan belajar mengajar. Silakan login menggunakan akun Anda untuk mengakses layanan akademik sesuai dengan hak akses masing-masing.</p>
                             </div>
                         </div>
                     </div>
@@ -29,7 +29,7 @@
                         <div class="col-lg-12">
                             <!--=== Hero Image ===-->
                             <div class="hero-image text-center" data-aos="fade-up" data-aos-duration="1200">
-                                <img src="{{ asset('landing/images/home-one/hero/hero-img1.jpg') }}" alt="hero image">
+                                <img src="{{ asset('landing/images/home-one/hero/halaman.png') }}" alt="hero image">
                             </div>
                         </div>
                     </div>
@@ -57,9 +57,9 @@
                                     <img src="{{ asset('landing/images/home-one/icon/icon1.svg') }}" alt="icon">
                                 </div>
                                 <div class="content">
-                                    <h4 class="title"><a href="{{ route('academic') }}">Manajemen Data Akademik</a></h4>
-                                    <p>Pengelolaan data siswa, guru, kelas, mata pelajaran, dan tahun ajaran secara terorganisir.</p>
-                                    <a href="{{ route('academic') }}" class="read-more style-one">PELAJARI LEBIH LANJUT <i class="far fa-arrow-right"></i></a>
+                                    <h4 class="title"><a href="{{ route('login') }}">Sistem Informasi Akademik </a></h4>
+                                    <p>Pengelolaan data nilai siswa.</p>
+                                    <a href="{{ route('login') }}" class="read-more style-one">PELAJARI LEBIH LANJUT <i class="far fa-arrow-right"></i></a>
                                 </div>
                             </div>
                         </div>
@@ -72,9 +72,9 @@
                                     <img src="{{ asset('landing/images/home-one/icon/icon2.svg') }}" alt="icon">
                                 </div>
                                 <div class="content">
-                                    <h4 class="title"><a href="{{ route('academic') }}">Jadwal Pembelajaran</a></h4>
-                                    <p>Informasi jadwal pelajaran untuk membantu siswa dan guru mengetahui kegiatan pembelajaran.</p>
-                                    <a href="{{ route('academic') }}" class="read-more style-one">PELAJARI LEBIH LANJUT <i class="far fa-arrow-right"></i></a>
+                                    <h4 class="title"><a href="{{ route('login') }}">Sistem Jadwal Pelajaran Siswa</a></h4>
+                                    <p>Informasi jadwal pelajaran.</p>
+                                    <a href="{{ route('login') }}" class="read-more style-one">PELAJARI LEBIH LANJUT <i class="far fa-arrow-right"></i></a>
                                 </div>
                             </div>
                         </div>
@@ -87,9 +87,9 @@
                                     <img src="{{ asset('landing/images/home-one/icon/icon3.svg') }}" alt="icon">
                                 </div>
                                 <div class="content">
-                                    <h4 class="title"><a href="{{ route('academic') }}">Presensi Siswa</a></h4>
-                                    <p>Pencatatan dan pemantauan kehadiran siswa dalam setiap kegiatan pembelajaran.</p>
-                                    <a href="{{ route('academic') }}" class="read-more style-one">PELAJARI LEBIH LANJUT <i class="far fa-arrow-right"></i></a>
+                                    <h4 class="title"><a href="{{ route('login') }}">Sistem Informasi Kehadiran</a></h4>
+                                    <p>Pencatatan kehadiran siswa.</p>
+                                    <a href="{{ route('login') }}" class="read-more style-one">PELAJARI LEBIH LANJUT <i class="far fa-arrow-right"></i></a>
                                 </div>
                             </div>
                         </div>
@@ -102,9 +102,9 @@
                                     <img src="{{ asset('landing/images/home-one/icon/icon4.svg') }}" alt="icon">
                                 </div>
                                 <div class="content">
-                                    <h4 class="title"><a href="{{ route('academic') }}">Penilaian Akademik</a></h4>
-                                    <p>Pengelolaan nilai siswa untuk membantu proses evaluasi hasil belajar.</p>
-                                    <a href="{{ route('academic') }}" class="read-more style-one">PELAJARI LEBIH LANJUT <i class="far fa-arrow-right"></i></a>
+                                    <h4 class="title"><a href="{{ route('login') }}">Sistem Informasi Pembayaran</a></h4>
+                                    <p>Pengelolaan data bayar SPP.</p>
+                                    <a href="{{ route('login') }}" class="read-more style-one">PELAJARI LEBIH LANJUT <i class="far fa-arrow-right"></i></a>
                                 </div>
                             </div>
                         </div>
@@ -114,7 +114,7 @@
                     <div class="col-lg-12">
                         <!--=== Text Box ===-->
                         <div class="text-box text-center mt-30" data-aos="fade-up" data-aos-duration="1800">
-                            <p>Kenali lebih jauh informasi dan layanan akademik yang tersedia di EduSchool. <a href="{{ route('academic') }}">LIHAT INFORMASI AKADEMIK <i class="far fa-arrow-right"></i></a></p>
+                            <p>Kenali lebih jauh informasi dan layanan akademik yang tersedia di SIAKAD. <a href="{{ route('academic') }}">LIHAT INFORMASI AKADEMIK <i class="far fa-arrow-right"></i></a></p>
                         </div>
                     </div>
                 </div>
@@ -127,7 +127,7 @@
                     <div class="col-xl-4 col-lg-10">
                         <!--=== Bizzen Image ===-->
                         <div class="bizzen-image mb-5 mb-xl-0" data-aos="fade-up" data-aos-duration="800">
-                            <img src="{{ asset('landing/images/home-one/about/about-img1.jpg') }}" alt="about image">
+                            <img src="{{ asset('landing/images/home-one/about/kelas.png') }}" alt="about image">
                         </div>
                     </div>
                     <div class="col-xl-8 col-lg-10">
@@ -156,7 +156,7 @@
             </div>
         </section><!--======  End About Section  ======-->
         <!--======  Start Achievement Section  ======-->
-        <section class="bizzen-counter_one bg_cover pt-115 pb-80" style="background-image: url({{ asset('landing/images/home-one/bg/counter_bg.jpg') }});">
+        <section class="bizzen-counter_one bg_cover pt-115 pb-80" style="background-image: url({{ asset('landing/images/home-one/bg/lapangan.png') }});">
             <div class="container">
                 <div class="row">
                     <div class="col-lg-7">
@@ -175,7 +175,7 @@
                         <!--=== Bizzen Counter Item ===-->
                         <div class="bizzen-counter-item style-one mb-30" data-aos="fade-up" data-aos-duration="1000">
                             <div class="number">
-                                <h2><span class="counter">XX</span></h2>
+                                <h2><span class="counter">200</span>+</h2>
                             </div>
                             <div class="content">
                                 <h5>Siswa Aktif</h5>
@@ -186,7 +186,7 @@
                         <!--=== Bizzen Counter Item ===-->
                         <div class="bizzen-counter-item style-one mb-30" data-aos="fade-up" data-aos-duration="1200">
                             <div class="number">
-                                <h2><span class="counter">XX</span></h2>
+                                <h2><span class="counter">12</span></h2>
                             </div>
                             <div class="content">
                                 <h5>Tenaga Pendidik</h5>
@@ -197,10 +197,10 @@
                         <!--=== Bizzen Counter Item ===-->
                         <div class="bizzen-counter-item style-one mb-30" data-aos="fade-up" data-aos-duration="1400">
                             <div class="number">
-                                <h2><span class="counter">XX</span></h2>
+                                <h2><span class="counter">15</span></h2>
                             </div>
                             <div class="content">
-                                <h5>Jumlah Kelas</h5>
+                                <h5>Ruang Kelas</h5>
                             </div>
                         </div>
                     </div>
@@ -486,7 +486,7 @@
                                 <div class="hover-content">
                                     <div class="content-wrap">
                                         <div class="member-info text-center">
-                                            <h4 class="title"><a href="{{ route('teacher') }}">Devon Lane</a></h4>
+                                            <h4 class="title"><a href="{{ route('teacher') }}">Siti</a></h4>
                                             <span class="position">Guru Bahasa Indonesia</span>
                                         </div>
                                     </div>
@@ -516,7 +516,7 @@
                             <!--=== Bizzen Testimonial Item ===-->
                             <div class="bizzen-testimonial-item style-one">
                                 <div class="testimonial-content">
-                                    <p>“We’ve had bad experiences with call centers through bizzen. Lectus volpat fabus placerat eget nulla sodales aliquam molestie ant himenaeos fames suscipit arcu cras cena penatibus vivamus, aenean primis enimWe hired my own remote team that I have complete control over the remote team that means work from home at anywher” </p>
+                                    <p>“Saya sangat puas dengan kualitas pendidikan di SMA PGRI Semarang. Para guru memberikan perhatian yang baik terhadap perkembangan akademik dan karakter anak. Fasilitas yang memadai serta lingkungan yang positif membuat saya yakin telah memilih sekolah yang tepat.” </p>
                                     <div class="ratings">
                                         <i class="fas fa-star"></i>
                                         <i class="fas fa-star"></i>
@@ -529,8 +529,8 @@
                                             <img src="{{ asset('landing/images/home-one/testimonial/author-img1.jpg') }}" alt="author image">
                                         </div>
                                         <div class="author-info">
-                                            <h5>Jackson Hobber</h5>
-                                            <span class="position">CEO,AB Tech</span>
+                                            <h5>Bobby</h5>
+                                            <span class="position">Wali Murid</span>
                                         </div>
                                     </div>
                                 </div>
@@ -538,7 +538,7 @@
                             <!--=== Bizzen Testimonial Item ===-->
                             <div class="bizzen-testimonial-item style-one">
                                 <div class="testimonial-content">
-                                    <p>“We’ve had bad experiences with call centers through bizzen. Lectus volpat fabus placerat eget nulla sodales aliquam molestie ant himenaeos fames suscipit arcu cras cena penatibus vivamus, aenean primis enimWe hired my own remote team that I have complete control over the remote team that means work from home at anywher” </p>
+                                    <p>“Sekolah yang nyaman dengan guru yang inspiratif, fasilitas lengkap, serta berbagai kegiatan ekstrakurikuler yang mendukung pengembangan bakat siswa. Sangat direkomendasikan!
                                     <div class="ratings">
                                         <i class="fas fa-star"></i>
                                         <i class="fas fa-star"></i>
@@ -551,8 +551,8 @@
                                             <img src="{{ asset('landing/images/home-one/testimonial/author-img1.jpg') }}" alt="author image">
                                         </div>
                                         <div class="author-info">
-                                            <h5>Jackson Hobber</h5>
-                                            <span class="position">CEO,AB Tech</span>
+                                            <h5>Rahmat</h5>
+                                            <span class="position">Wali Murid</span>
                                         </div>
                                     </div>
                                 </div>
@@ -568,7 +568,7 @@
             <div class="contact-wrapper">
                 <!--=== Bizzen Bg ===-->
                 <div class="contact-bg-wrap">
-                    <div class="contact-bg bg_cover" style="background-image: url({{ asset('landing/images/home-one/contact/contact-img1.jpg') }});"></div>
+                    <div class="contact-bg bg_cover" style="background-image: url({{ asset('landing/images/home-one/contact/kontak.png') }});"></div>
                 </div>
                 <!--=== Bizzen Contact Wrapper ===-->
                 <div class="contact-form-wrapper mb-120">
@@ -622,75 +622,6 @@
                 </div>
             </div>
         </section><!--====== End Contact Section ======-->
-        <!--====== Start Blog Section ======-->
-        <section class="bizzen-blog-sec pt-110 pb-90">
-            <div class="container">
-                <div class="row justify-content-center">
-                    <div class="col-xl-5 col-lg-10">
-                        <!--=== Bizzen Content Box ===-->
-                        <div class="bizzen-content-box mb-5 mb-xl-0 text-center text-xl-start">
-                            <div class="section-title">
-                                <span class="sub-title" data-aos="fade-down" data-aos-duration="1000">INFORMASI TERBARU</span>
-                                <h2 class="text-anm">Berita dan Pengumuman Sekolah</h2>
-                            </div>
-                            <div class="bizzen-button" data-aos="fade-up" data-aos-duration="1000">
-                                <a href="{{ route('news') }}" class="theme-btn style-one">LIHAT SEMUA BERITA  <i class="far fa-arrow-right"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-xl-7 col-lg-10">
-                        <!--=== Bizzen Blog List ===-->
-                        <div class="bizzen-blog-list">
-                            <!--=== Bizzen Blog Item ===-->
-                            <div class="bizzen-blog-post-item style-one mb-30" data-aos="fade-up" data-aos-duration="1000">
-                                <div class="post-thumbnail">
-                                    <img src="{{ asset('landing/images/home-one/blog/blog-img1.jpg') }}" alt="Post Thumbnail">
-                                </div>
-                                <div class="post-content">
-                                    <div class="post-meta">
-                                        <span><a href="#">KEGIATAN</a></span>
-                                        <span>June 17, 2025</span>
-                                    </div>
-                                    <h4 class="title"><a href="blog-detail.html">Kegiatan Masa Pengenalan Lingkungan Sekolah</a></h4>
-                                    <p>Informasi mengenai pelaksanaan kegiatan pengenalan lingkungan sekolah bagi peserta didik baru.</p>
-                                    <a href="blog-detail.html" class="read-more style-one">Baca Selengkapnya  <i class="far fa-arrow-right"></i></a>
-                                </div>
-                            </div>
-                            <!--=== Bizzen Blog Item ===-->
-                            <div class="bizzen-blog-post-item style-one mb-30" data-aos="fade-up" data-aos-duration="1200">
-                                <div class="post-thumbnail">
-                                    <img src="{{ asset('landing/images/home-one/blog/blog-img2.jpg') }}" alt="Post Thumbnail">
-                                </div>
-                                <div class="post-content">
-                                    <div class="post-meta">
-                                        <span><a href="#">AKADEMIK</a></span>
-                                        <span>June 17, 2025</span>
-                                    </div>
-                                    <h4 class="title"><a href="blog-detail.html">Informasi Pelaksanaan Ujian Semester</a></h4>
-                                    <p>Informasi mengenai jadwal dan pelaksanaan evaluasi pembelajaran semester.</p>
-                                    <a href="blog-detail.html" class="read-more style-one">Baca Selengkapnya  <i class="far fa-arrow-right"></i></a>
-                                </div>
-                            </div>
-                            <!--=== Bizzen Blog Item ===-->
-                            <div class="bizzen-blog-post-item style-one mb-30" data-aos="fade-up" data-aos-duration="1400">
-                                <div class="post-thumbnail">
-                                    <img src="{{ asset('landing/images/home-one/blog/blog-img3.jpg') }}" alt="Post Thumbnail">
-                                </div>
-                                <div class="post-content">
-                                    <div class="post-meta">
-                                        <span><a href="#">PENGUMUMAN</a></span>
-                                        <span>June 17, 2025</span>
-                                    </div>
-                                    <h4 class="title"><a href="blog-detail.html">Informasi Kalender Akademik</a></h4>
-                                    <p>Informasi mengenai agenda dan kegiatan akademik selama satu tahun ajaran.</p>
-                                    <a href="blog-detail.html" class="read-more style-one">Baca Selengkapnya  <i class="far fa-arrow-right"></i></a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section><!--====== End Blog Section ======-->
         <!--====== Start Company Section ======-->
         <section class="bizzen-company-sec pb-120">
             <div class="container">

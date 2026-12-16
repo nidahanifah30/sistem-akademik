@@ -2,7 +2,7 @@
 @section('content')
     <main>
         <!--======  Start Page Hero Section  ======-->
-        <section class="page-hero bg_cover p-r z-1" style="background-image: url({{ asset('landing/images/innerpage/bg/page-bg.jpg') }});">
+        <section class="page-hero bg_cover p-r z-1" style="background-image: url({{ asset('landing/images/innerpage/bg/lapangan.png') }});">
             <div class="container">
                 <div class="row justify-content-center">
                     <div class="col-lg-10">
@@ -69,7 +69,7 @@
                         <!-- Bizzen Counter Item -->
                         <div class="bizzen-counter-item style-three mb-40" data-aos="fade-up" data-aos-duration="800">
                             <div class="content">
-                                <h2><span class="counter">XX</span>+</h2>
+                                <h2><span class="counter">200</span>+</h2>
                                 <p>Siswa Aktif</p>
                             </div>
                         </div>
@@ -78,7 +78,7 @@
                         <!-- Bizzen Counter Item -->
                         <div class="bizzen-counter-item style-three mb-40" data-aos="fade-up" data-aos-duration="1000">
                             <div class="content">
-                                <h2><span class="counter">XX</span></h2>
+                                <h2><span class="counter">12</span></h2>
                                 <p>Tenaga Pendidik</p>
                             </div>
                         </div>
@@ -87,7 +87,7 @@
                         <!-- Bizzen Counter Item -->
                         <div class="bizzen-counter-item style-three mb-40" data-aos="fade-up" data-aos-duration="1200">
                             <div class="content">
-                                <h2><span class="counter">XX</span></h2>
+                                <h2><span class="counter">15</span></h2>
                                 <p>Jumlah Kelas</p>
                             </div>
                         </div>
@@ -96,7 +96,7 @@
                         <!-- Bizzen Counter Item -->
                         <div class="bizzen-counter-item style-three mb-40" data-aos="fade-up" data-aos-duration="1400">
                             <div class="content">
-                                <h2><span class="counter">XX</span></h2>
+                                <h2><span class="counter">15</span></h2>
                                 <p>Mata Pelajaran</p>
                             </div>
                         </div>
@@ -209,7 +209,7 @@
                     <div class="col-xl-6">
                         <!--=== Bizzen Image ===-->
                         <div class="bizzen-image mb-50" data-aos="fade-up" data-aos-duration="1000">
-                            <img src="{{ asset('landing/images/innerpage/gallery/biz-img1.jpg') }}" alt="image">
+                            <img src="{{ asset('landing/images/innerpage/gallery/halaman.png') }}" alt="image">
                         </div>
                     </div>
                 </div>
