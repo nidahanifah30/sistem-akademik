@@ -27,7 +27,7 @@
                         <p class="text-muted mb-0">Silakan perbarui informasi jadwal pelajaran berikut.</p>
                     </div><!--end card-header-->
                     <div class="card-body">  
-                        <form action="{{ route('admin.schedule.update', $schedule->id) }}" method="POST">
+                        <form action="{{ route('admin.schedule.update', $jadwal->id) }}" method="POST">
                             @csrf
                             @method('PUT')
 
@@ -56,7 +56,7 @@
                                     <select name="guru_id" id="guru_id" class="form-select @error('guru_id') is-invalid @enderror">
                                         <option value="">-- Pilih Guru --</option>
                                         @foreach ($guru as $item)
-                                            <option value="{{ $item->id }}" {{ old('guru_id', $schedule->guru_id) == $item->id ? 'selected' : '' }}>
+                                            <option value="{{ $item->id }}" {{ old('guru_id', $jadwal->guru_id) == $item->id ? 'selected' : '' }}>
                                                 {{ $item->nama }}
                                             </option>
                                         @endforeach
@@ -125,7 +125,7 @@
                             <div class="mb-3 row">
                                 <label for="jam_mulai" class="col-sm-2 col-form-label text-end">Jam Mulai</label>
                                 <div class="col-sm-8">
-                                    <input class="form-control @error('jam_mulai') is-invalid @enderror" type="time" name="jam_mulai" id="jam_mulai" value="{{ old('jam_mulai', $schedule->jam_mulai ? \Carbon\Carbon::parse($schedule->jam_mulai)->format('H:i') : '') }}">
+                                    <input class="form-control @error('jam_mulai') is-invalid @enderror" type="time" name="jam_mulai" id="jam_mulai" value="{{ old('jam_mulai', $jadwal->jam_mulai ? \Carbon\Carbon::parse($jadwal->jam_mulai)->format('H:i') : '') }}">
                                     @error('jam_mulai')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
@@ -136,7 +136,7 @@
                             <div class="mb-3 row">
                                 <label for="jam_selesai" class="col-sm-2 col-form-label text-end">Jam Selesai</label>
                                 <div class="col-sm-8">
-                                    <input class="form-control @error('jam_selesai') is-invalid @enderror" type="time" name="jam_selesai" id="jam_selesai" value="{{ old('jam_selesai', $schedule->jam_selesai ? \Carbon\Carbon::parse($schedule->jam_selesai)->format('H:i') : '') }}">
+                                    <input class="form-control @error('jam_selesai') is-invalid @enderror" type="time" name="jam_selesai" id="jam_selesai" value="{{ old('jam_selesai', $jadwal->jam_selesai ? \Carbon\Carbon::parse($jadwal->jam_selesai)->format('H:i') : '') }}">
                                     @error('jam_selesai')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
@@ -147,7 +147,7 @@
                             <div class="mb-3 row">
                                 <label for="ruangan" class="col-sm-2 col-form-label text-end">Ruangan</label>
                                 <div class="col-sm-8">
-                                    <input class="form-control @error('ruangan') is-invalid @enderror" type="text" name="ruangan" id="ruangan" value="{{ old('ruangan', $schedule->ruangan) }}" placeholder="Contoh: Lab Komputer 1 (opsional)">
+                                    <input class="form-control @error('ruangan') is-invalid @enderror" type="text" name="ruangan" id="ruangan" value="{{ old('ruangan', $jadwal->ruangan) }}" placeholder="Contoh: Lab Komputer 1 (opsional)">
                                     @error('ruangan')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror

@@ -33,13 +33,13 @@
                                         <div class="form-group mb-2">
                                             <label class="form-label" for="username">Username / NIP / NIS</label>
                                             <input type="text"
-                                                   class="form-control @error('username') is-invalid @enderror"
-                                                   id="username"
-                                                   name="username"
-                                                   value="{{ old('username') }}"
-                                                   placeholder="Masukkan username / NIP / NIS"
-                                                   required
-                                                   autofocus>
+                                                class="form-control @error('username') is-invalid @enderror"
+                                                id="username"
+                                                name="username"
+                                                value="{{ old('username') }}"
+                                                placeholder="Masukkan username / NIP / NIS"
+                                                required
+                                                autofocus>
                                             @error('username')
                                                 <div class="invalid-feedback">{{ $message }}</div>
                                             @enderror
@@ -48,11 +48,11 @@
                                         <div class="form-group">
                                             <label class="form-label" for="userpassword">Password</label>
                                             <input type="password"
-                                                   class="form-control @error('password') is-invalid @enderror"
-                                                   name="password"
-                                                   id="userpassword"
-                                                   placeholder="Masukkan password"
-                                                   required>
+                                                class="form-control @error('password') is-invalid @enderror"
+                                                name="password"
+                                                id="userpassword"
+                                                placeholder="Masukkan password"
+                                                required>
                                             @error('password')
                                                 <div class="invalid-feedback">{{ $message }}</div>
                                             @enderror
@@ -62,10 +62,10 @@
                                             <div class="col-sm-6">
                                                 <div class="form-check form-switch form-switch-success">
                                                     <input class="form-check-input"
-                                                           type="checkbox"
-                                                           name="remember"
-                                                           id="customSwitchSuccess"
-                                                           {{ old('remember') ? 'checked' : '' }}>
+                                                        type="checkbox"
+                                                        name="remember"
+                                                        id="customSwitchSuccess"
+                                                        {{ old('remember') ? 'checked' : '' }}>
                                                     <label class="form-check-label" for="customSwitchSuccess">Remember me</label>
                                                 </div>
                                             </div><!--end col-->

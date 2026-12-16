@@ -95,15 +95,30 @@
                         <img src="{{ asset('admin/images/users/user-4.jpg') }}" alt="profile-user" class="rounded-circle me-2 thumb-sm" />
                         <div>
                             <small class="d-none d-md-block font-11">Administrator</small>
-                            <span class="d-none d-md-block fw-semibold font-12">Nama Administrator<i class="mdi mdi-chevron-down"></i></span>
+                            <span class="d-none d-md-block fw-semibold font-12">{{ Auth::user()->name }}<i class="mdi mdi-chevron-down"></i></span>
                         </div>
                     </div>
                 </a>
                 <div class="dropdown-menu dropdown-menu-end">
-                    <a class="dropdown-item" href="#"><i class="ti ti-user font-16 me-1 align-text-bottom"></i> Profil Saya</a>
-                    <a class="dropdown-item" href="#"><i class="ti ti-settings font-16 me-1 align-text-bottom"></i> Pengaturan</a>
+                    <div class="dropdown-item-text">
+                        <div class="fw-semibold">{{ Auth::user()->name }}</div>
+                        <small class="text-muted">
+                            Username: {{ Auth::user()->username }}
+                        </small>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="#">
+                        <i class="ti ti-user font-16 me-1 align-text-bottom"></i>
+                        Profil Saya
+                    </a>
                     <div class="dropdown-divider mb-0"></div>
-                    <a class="dropdown-item" href="#"><i class="ti ti-power font-16 me-1 align-text-bottom"></i> Logout</a>
+                    <form action="{{ route('logout') }}" method="POST">
+                        @csrf
+                        <button type="submit" class="dropdown-item">
+                            <i class="ti ti-power font-16 me-1 align-text-bottom"></i>
+                            Logout
+                        </button>
+                    </form>
                 </div>
             </li><!--end topbar-profile-->
             <li class="notification-list">

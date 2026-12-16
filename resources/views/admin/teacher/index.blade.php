@@ -39,6 +39,7 @@
                                     <tr>
                                         <th>No</th>
                                         <th>NIP</th>
+                                        <th>Foto</th>
                                         <th>Nama Guru</th>
                                         <th>Jenis Kelamin</th>
                                         <th>No. Telepon</th>
@@ -51,6 +52,16 @@
                                         <tr>
                                             <td>{{ $index + 1 }}</td>
                                             <td>{{ $item->nip }}</td>
+                                            <td class="text-center">
+                                                @if ($item->foto)
+                                                    <img src="{{ asset('storage/foto-guru/' . $item->foto) }}"
+                                                        alt="Foto {{ $item->nama }}"
+                                                        class="rounded-circle"
+                                                        style="width: 50px; height: 50px; object-fit: cover;">
+                                                @else
+                                                    <span class="text-muted">Belum ada foto</span>
+                                                @endif
+                                            </td>
                                             <td>{{ $item->nama }}</td>
                                             <td>
                                                 {{ $item->jenis_kelamin == 'L' ? 'Laki-laki' : 'Perempuan' }}
@@ -64,13 +75,13 @@
                                                 @endif
                                             </td>
                                             <td class="text-center">
-                                                <form action="{{ route('admin.guru.destroy', $item->id) }}"
+                                                <form action="{{ route('admin.teacher.destroy', $item->id) }}"
                                                     method="POST"
                                                     id="delete-form-{{ $item->id }}"
                                                     class="d-inline">
-                                                    <a href="{{ route('admin.guru.show', $item->id) }}"
+                                                    <a href="{{ route('admin.teacher.show', $item->id) }}"
                                                         class="btn btn-info btn-sm">Lihat</a>
-                                                    <a href="{{ route('admin.guru.edit', $item->id) }}"
+                                                    <a href="{{ route('admin.teacher.edit', $item->id) }}"
                                                         class="btn btn-sm btn-warning">Ubah</a>
                                                     @csrf
                                                     @method('DELETE')
@@ -83,7 +94,7 @@
                                         </tr>
                                     @empty
                                         <tr>
-                                            <td colspan="7" class="text-center">
+                                            <td colspan="8" class="text-center">
                                                 Belum ada data guru.
                                             </td>
                                         </tr>

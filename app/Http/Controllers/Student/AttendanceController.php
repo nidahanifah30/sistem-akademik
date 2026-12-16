@@ -2,16 +2,24 @@
 
 namespace App\Http\Controllers\Student;
 
-use App\Http\Controllers\Controller;
-use App\Models\Siswa;
+use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
+use RuntimeException;
 use App\Models\PresensiSiswa;
 
 class AttendanceController extends Controller
 {
     public function index()
     {
-        // Mengambil data siswa sementara
-        $siswa = Siswa::findOrFail(1);
+        // Mengambil akun yang sedang login
+        $user = Auth::user();
+        // Mengambil data siswa berdasarkan akun
+        $siswa = $user->siswa;
+        if (!$siswa) {
+            throw new RuntimeException(
+                'Data siswa tidak ditemukan untuk akun ini.'
+            );
+        }
         // Mengambil riwayat presensi siswa
         $presensi = PresensiSiswa::with([
             'jadwal.mataPelajaran',
@@ -30,6 +38,7 @@ class AttendanceController extends Controller
         $persentaseKehadiran = $totalPresensi > 0
             ? round(($jumlahHadir / $totalPresensi) * 100, 2)
             : 0;
+
         return view('student.attendance.index', compact(
             'siswa',
             'presensi',

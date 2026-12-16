@@ -30,6 +30,19 @@
                             <table class="table table-bordered mb-0">
                                 <tbody>
                                     <tr>
+                                        <th width="30%">Foto Siswa</th>
+                                        <td>
+                                            @if ($student->foto)
+                                                <img src="{{ asset('storage/foto-siswa/' . $student->foto) }}"
+                                                    alt="Foto {{ $student->nama }}"
+                                                    class="rounded border"
+                                                    style="width: 150px; height: 150px; object-fit: cover;">
+                                            @else
+                                                <span class="text-muted">Belum ada foto</span>
+                                            @endif
+                                        </td>
+                                    </tr>
+                                    <tr>
                                         <th width="30%">NIS</th>
                                         <td>{{ $student->nis }}</td>
                                     </tr>

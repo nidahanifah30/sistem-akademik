@@ -29,7 +29,6 @@
                             </div>
                         </div>
                     </div><!--end card-header-->
-
                     <div class="card-body">
                         <form action="{{ route('teacher.attendance.report') }}" method="GET">
                             <div class="row">
@@ -70,7 +69,6 @@
                                     <label for="tanggal_mulai" class="form-label">
                                         Tanggal Mulai
                                     </label>
-
                                     <input type="date"
                                         name="tanggal_mulai"
                                         id="tanggal_mulai"
@@ -83,14 +81,12 @@
                                     <label for="tanggal_selesai" class="form-label">
                                         Tanggal Selesai
                                     </label>
-
                                     <input type="date"
                                         name="tanggal_selesai"
                                         id="tanggal_selesai"
                                         class="form-control"
                                         value="{{ request('tanggal_selesai') }}">
                                 </div>
-
                             </div>
 
                             <!-- Tombol Filter -->
@@ -113,7 +109,6 @@
 
         <!-- Ringkasan Presensi -->
         <div class="row">
-
             <!-- Hadir -->
             <div class="col-md-6 col-lg-3">
                 <div class="card">
@@ -123,7 +118,6 @@
                                 <h6 class="text-muted mb-2">Hadir</h6>
                                 <h3 class="mb-0">{{ $totalHadir }}</h3>
                             </div>
-
                             <div class="avatar-md bg-success-subtle rounded">
                                 <i class="las la-check-circle text-success"
                                     style="font-size: 30px;"></i>
@@ -142,7 +136,6 @@
                                 <h6 class="text-muted mb-2">Izin</h6>
                                 <h3 class="mb-0">{{ $totalIzin }}</h3>
                             </div>
-
                             <div class="avatar-md bg-info-subtle rounded">
                                 <i class="las la-envelope text-info"
                                     style="font-size: 30px;"></i>
@@ -161,7 +154,6 @@
                                 <h6 class="text-muted mb-2">Sakit</h6>
                                 <h3 class="mb-0">{{ $totalSakit }}</h3>
                             </div>
-
                             <div class="avatar-md bg-warning-subtle rounded">
                                 <i class="las la-medkit text-warning"
                                     style="font-size: 30px;"></i>
@@ -180,7 +172,6 @@
                                 <h6 class="text-muted mb-2">Alpa</h6>
                                 <h3 class="mb-0">{{ $totalAlpa }}</h3>
                             </div>
-
                             <div class="avatar-md bg-danger-subtle rounded">
                                 <i class="las la-times-circle text-danger"
                                     style="font-size: 30px;"></i>
@@ -189,7 +180,6 @@
                     </div>
                 </div>
             </div>
-
         </div>
         <!-- End Ringkasan Presensi -->
 
@@ -198,29 +188,16 @@
         <div class="row">
             <div class="col-12">
                 <div class="card">
-
                     <div class="card-header">
                         <div class="row align-items-center">
                             <div class="col">
                                 <h4 class="card-title">Rekap Kehadiran Siswa</h4>
                             </div>
-
-                            <div class="col-auto">
-                                <button type="button"
-                                    class="btn btn-primary"
-                                    onclick="window.print()">
-                                    <i class="las la-print"></i>
-                                    Cetak Laporan
-                                </button>
-                            </div>
                         </div>
                     </div>
-
                     <div class="card-body">
-
                         <div class="table-responsive">
                             <table class="table" id="datatable_1">
-
                                 <thead class="thead-light">
                                     <tr>
                                         <th>No</th>
@@ -233,44 +210,34 @@
                                         <th>Alpa</th>
                                     </tr>
                                 </thead>
-
                                 <tbody>
-
                                     @forelse ($rekap as $index => $item)
                                         <tr>
                                             <td>{{ $index + 1 }}</td>
-
                                             <td>{{ $item->nis }}</td>
-
                                             <td>{{ $item->nama }}</td>
-
                                             <td>{{ $item->nama_kelas }}</td>
-
                                             <td>
                                                 <span class="badge bg-success">
                                                     {{ $item->hadir }}
                                                 </span>
                                             </td>
-
                                             <td>
                                                 <span class="badge bg-info">
                                                     {{ $item->izin }}
                                                 </span>
                                             </td>
-
                                             <td>
                                                 <span class="badge bg-warning">
                                                     {{ $item->sakit }}
                                                 </span>
                                             </td>
-
                                             <td>
                                                 <span class="badge bg-danger">
                                                     {{ $item->alpa }}
                                                 </span>
                                             </td>
                                         </tr>
-
                                     @empty
                                         <tr>
                                             <td colspan="8" class="text-center">
@@ -278,12 +245,9 @@
                                             </td>
                                         </tr>
                                     @endforelse
-
                                 </tbody>
-
                             </table>
                         </div>
-
                     </div>
                 </div>
             </div>

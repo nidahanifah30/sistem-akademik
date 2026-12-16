@@ -27,8 +27,54 @@
                         <p class="text-muted mb-0">Silakan lengkapi informasi siswa berikut.</p>
                     </div><!--end card-header-->
                     <div class="card-body">  
-                        <form action="{{ route('admin.student.store') }}" method="POST">
+                        <form action="{{ route('admin.student.store') }}" method="POST" enctype="multipart/form-data">
                         @csrf
+                            <!-- AKUN LOGIN SISWA -->
+                            <h5 class="mb-3 text-primary">Akun Login Siswa</h5>
+                            <p class="text-muted">Informasi berikut digunakan siswa untuk masuk ke sistem akademik.</p>
+                            <!-- Email -->
+                            <div class="mb-3 row">
+                                <label for="email" class="col-sm-2 col-form-label text-end">Email</label>
+                                <div class="col-sm-8">
+                                    <input
+                                        class="form-control @error('email') is-invalid @enderror"
+                                        type="email"
+                                        name="email"
+                                        id="email"
+                                        value="{{ old('email') }}"
+                                        placeholder="Contoh: siswa@email.com">
+                                    @error('email')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                            </div>
+
+                            <!-- Password -->
+                            <div class="mb-3 row">
+                                <label for="password" class="col-sm-2 col-form-label text-end">Password</label>
+                                <div class="col-sm-8">
+                                    <input class="form-control @error('password') is-invalid @enderror"
+                                        type="password" name="password" id="password"
+                                        placeholder="Minimal 8 karakter">
+                                    @error('password')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                            </div>
+
+                            <!-- Konfirmasi Password -->
+                            <div class="mb-3 row">
+                                <label for="password_confirmation" class="col-sm-2 col-form-label text-end">Konfirmasi Password</label>
+                                <div class="col-sm-8">
+                                    <input class="form-control"
+                                        type="password" name="password_confirmation"
+                                        id="password_confirmation"
+                                        placeholder="Ulangi password">
+                                </div>
+                            </div>
+
+                            <hr class="my-4">
+                            <h5 class="mb-3 text-primary">Data Identitas Siswa</h5>
                             <!-- NIS -->
                             <div class="mb-3 row">
                                 <label for="nis" class="col-sm-2 col-form-label text-end">NIS</label>
@@ -57,6 +103,45 @@
                                 <div class="col-sm-8">
                                     <input class="form-control @error('nama') is-invalid @enderror" type="text" name="nama" id="nama" value="{{ old('nama') }}" placeholder="Contoh: Aurell">
                                     @error('nama')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                            </div>
+
+                            <!-- Foto Siswa -->
+                            <div class="mb-3 row">
+                                <label for="foto" class="col-sm-2 col-form-label text-end">Foto Siswa</label>
+                                <div class="col-sm-8">
+                                    <input
+                                        class="form-control @error('foto') is-invalid @enderror"
+                                        type="file"
+                                        name="foto"
+                                        id="foto"
+                                        accept=".jpg,.jpeg,.png">
+                                    @error('foto')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                    <small class="text-muted">
+                                        Format JPG, JPEG, PNG. Maksimal 2 MB.
+                                    </small>
+                                </div>
+                            </div>
+
+                            <!-- Kelas -->
+                            <div class="mb-3 row">
+                                <label for="kelas_id" class="col-sm-2 col-form-label text-end">Kelas</label>
+                                <div class="col-sm-8">
+                                    <select name="kelas_id" id="kelas_id"
+                                        class="form-select @error('kelas_id') is-invalid @enderror">
+                                        <option value="">-- Pilih Kelas --</option>
+                                        @foreach ($kelas as $item)
+                                            <option value="{{ $item->id }}"
+                                                {{ old('kelas_id') == $item->id ? 'selected' : '' }}>
+                                                {{ $item->nama_kelas }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                    @error('kelas_id')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
                                 </div>

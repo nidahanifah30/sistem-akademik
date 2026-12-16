@@ -21,6 +21,11 @@ class MidtransWebhookController extends Controller
         // Mengambil data notifikasi
         $notification = $request->all();
 
+        Log::info('Midtrans notification diterima', [
+            'order_id' => $request->input('order_id'),
+            'transaction_status' => $request->input('transaction_status'),
+        ]);
+
         // Memastikan field wajib tersedia
         $requiredFields = [
             'order_id',
@@ -42,12 +47,12 @@ class MidtransWebhookController extends Controller
             }
         }
 
-        // Mengambil Server Key
-        $serverKey = config('services.midtrans.server_key');
+        // Mengambil Signature Secret Key
+        $signatureKey = config('services.midtrans.signature_key');
 
-        if (empty($serverKey)) {
+        if (empty($signatureKey)) {
 
-            Log::error('Midtrans Server Key belum dikonfigurasi.');
+            Log::error('Midtrans Signature Secret Key belum dikonfigurasi.');
 
             return response()->json([
                 'message' => 'Konfigurasi pembayaran tidak tersedia.',
@@ -60,7 +65,7 @@ class MidtransWebhookController extends Controller
             $notification['order_id'] .
             $notification['status_code'] .
             $notification['gross_amount'] .
-            $serverKey
+            $signatureKey
         );
 
         if (!hash_equals($signature, $notification['signature_key'])) {

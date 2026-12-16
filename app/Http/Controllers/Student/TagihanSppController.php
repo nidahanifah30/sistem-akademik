@@ -2,17 +2,21 @@
 
 namespace App\Http\Controllers\Student;
 
-use App\Http\Controllers\Controller;
-use App\Models\Siswa;
+use Illuminate\Routing\Controller;
 use App\Models\TagihanSpp;
+use Illuminate\Support\Facades\Auth;
+use RuntimeException;
 
 class TagihanSppController extends Controller
 {
     public function index()
     {
-        // Mengambil data siswa
-        // Sementara menggunakan ID 1 karena autentikasi belum dibuat
-        $siswa = Siswa::findOrFail(1);
+        // Mengambil data siswa berdasarkan akun yang sedang login
+        $user = Auth::user();
+        $siswa = $user->siswa;
+        if (!$siswa) {
+            throw new RuntimeException('Data siswa tidak ditemukan untuk akun ini.');
+        }
         // Mengambil tagihan SPP milik siswa
         $tagihan = TagihanSpp::with('pembayaran')
             ->where('siswa_id', $siswa->id)

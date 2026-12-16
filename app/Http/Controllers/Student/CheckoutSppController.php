@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers\Student;
 
-use App\Http\Controllers\Controller;
-use App\Models\Siswa;
+use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use App\Models\TagihanSpp;
 use App\Models\PembayaranSpp;
 use App\Services\MidtransService;
@@ -23,9 +23,12 @@ class CheckoutSppController extends Controller
     public function store(int $id): RedirectResponse
     {
         try {
+            $user = Auth::user();
+            $siswa = $user->siswa;
 
-            // Sementara menggunakan ID 1 karena autentikasi belum dibuat
-            $siswa = Siswa::findOrFail(1);
+            if (!$siswa) {
+                throw new RuntimeException('Data siswa tidak ditemukan.');
+            }
 
             // Memastikan tagihan benar-benar milik siswa
             $tagihan = TagihanSpp::where('id', $id)
@@ -36,7 +39,6 @@ class CheckoutSppController extends Controller
              * Mengunci tagihan dan mencari transaksi pending.
              */
             $pembayaran = DB::transaction(function () use ($tagihan) {
-
                 $tagihanTerkunci = TagihanSpp::whereKey($tagihan->id)
                     ->lockForUpdate()
                     ->firstOrFail();
@@ -78,195 +80,140 @@ class CheckoutSppController extends Controller
              * jika transaksi sudah memiliki Snap Token.
              */
             if (!empty($pembayaran->snap_token)) {
-
-                $statusTerbaru = (object) $this->midtransService
-                    ->getTransactionStatus($pembayaran->order_id);
-
-                $status = $statusTerbaru->transaction_status ?? null;
-                $fraudStatus = $statusTerbaru->fraud_status ?? null;
-
-                // Memastikan Order ID sesuai
-                if (
-                    !isset($statusTerbaru->order_id) ||
-                    $statusTerbaru->order_id !== $pembayaran->order_id
-                ) {
-                    throw new RuntimeException(
-                        'Order ID transaksi tidak sesuai.'
-                    );
-                }
-
-                // Memastikan nominal tersedia
-                if (!isset($statusTerbaru->gross_amount)) {
-                    throw new RuntimeException(
-                        'Nominal transaksi dari Midtrans tidak tersedia.'
-                    );
-                }
-
-                // Memastikan nominal sesuai dengan database
-                $nominalMidtrans = number_format(
-                    (float) $statusTerbaru->gross_amount,
-                    2,
-                    '.',
-                    ''
-                );
-
-                $nominalDatabase = number_format(
-                    (float) $pembayaran->gross_amount,
-                    2,
-                    '.',
-                    ''
-                );
-
-                if ($nominalMidtrans !== $nominalDatabase) {
-                    throw new RuntimeException(
-                        'Nominal transaksi tidak sesuai.'
-                    );
-                }
-
-                // Menentukan keberhasilan pembayaran
-                $berhasil = $status === 'settlement'
-                    || (
-                        $status === 'capture'
-                        && $fraudStatus === 'accept'
-                    );
-
-                /*
-                 * Jika pembayaran berhasil, perbarui database.
-                 */
-                if ($berhasil) {
-
-                    DB::transaction(function () use (
-                        $pembayaran,
-                        $statusTerbaru,
-                        $status
-                    ) {
-
-                        $pembayaranTerkunci = PembayaranSpp::whereKey(
-                            $pembayaran->id
-                        )
-                            ->lockForUpdate()
-                            ->firstOrFail();
-
-                        $tagihanTerkunci = TagihanSpp::whereKey(
-                            $pembayaranTerkunci->tagihan_spp_id
-                        )
-                            ->lockForUpdate()
-                            ->firstOrFail();
-
-                        // Memeriksa transaksi lain yang sudah berhasil
-                        $pembayaranLainBerhasil = PembayaranSpp::where(
-                            'tagihan_spp_id',
-                            $tagihanTerkunci->id
-                        )
-                            ->where('id', '!=', $pembayaranTerkunci->id)
-                            ->where('transaction_status', 'settlement')
-                            ->exists();
-
-                        if ($pembayaranLainBerhasil) {
-                            Log::warning(
-                                'Terdeteksi kemungkinan pembayaran SPP ganda.',
-                                [
-                                    'tagihan_id' => $tagihanTerkunci->id,
-                                    'pembayaran_id' => $pembayaranTerkunci->id,
-                                    'order_id' => $pembayaranTerkunci->order_id,
-                                ]
-                            );
-                        }
-
-                        // Memperbarui transaksi pembayaran
-                        $pembayaranTerkunci->update([
-                            'transaction_id' => $statusTerbaru->transaction_id
-                                ?? $pembayaranTerkunci->transaction_id,
-
-                            'payment_method' => $statusTerbaru->payment_type
-                                ?? $pembayaranTerkunci->payment_method,
-
-                            'transaction_status' => $status,
-
-                            'paid_at' => $statusTerbaru->settlement_time
-                                ?? $statusTerbaru->transaction_time
-                                ?? now(),
+                try {
+                    $statusTerbaru = (object) $this->midtransService
+                        ->getTransactionStatus($pembayaran->order_id);
+                } catch (\Throwable $e) {
+                    // Jika transaksi tidak ditemukan di Midtrans,
+                    // hapus Snap Token lama agar dapat dibuat ulang.
+                    if (str_contains($e->getMessage(), 'HTTP status code: 404')) {
+                        Log::warning('Transaksi tidak ditemukan di Midtrans. Membuat ulang Snap Token.', [
+                            'order_id' => $pembayaran->order_id,
+                            'tagihan_id' => $tagihan->id,
                         ]);
 
-                        // Memperbarui tagihan
-                        $tagihanTerkunci->update([
-                            'status' => 'lunas',
+                        $pembayaran->update([
+                            'snap_token' => null,
                         ]);
-                    });
-
-                    return redirect()
-                        ->route('student.tagihan-spp.index')
-                        ->with(
-                            'success',
-                            'Pembayaran berhasil. Tagihan SPP sudah lunas.'
-                        );
+                    } else {
+                        throw $e;
+                    }
                 }
 
-                // Jika transaksi masih pending
-                if ($status === 'pending') {
+                if (isset($statusTerbaru)) {
+                    $status = $statusTerbaru->transaction_status ?? null;
+                    $fraudStatus = $statusTerbaru->fraud_status ?? null;
 
-                    return redirect()
-                        ->route('student.tagihan-spp.index')
-                        ->with('snap_token', $pembayaran->snap_token)
-                        ->with(
-                            'success',
-                            'Silakan lanjutkan pembayaran SPP.'
+                    // Jika transaksi sudah berhasil dibayar
+                    $berhasil = $status === 'settlement'
+                        || (
+                            $status === 'capture'
+                            && $fraudStatus === 'accept'
                         );
-                }
 
-                /*
-                 * Jika transaksi lama sudah expire, cancel, atau deny,
-                 * buat transaksi baru dengan Order ID berbeda.
-                 */
-                if (in_array($status, ['expire', 'cancel', 'deny'])) {
-
-                    $pembayaran = DB::transaction(function () use (
-                        $pembayaran,
-                        $status,
-                        $tagihan
-                    ) {
-
-                        $tagihanTerkunci = TagihanSpp::whereKey($tagihan->id)
-                            ->lockForUpdate()
-                            ->firstOrFail();
-
-                        // Pastikan tagihan belum lunas
-                        if ($tagihanTerkunci->status === 'lunas') {
+                    if ($berhasil) {
+                        // Pastikan nominal transaksi sesuai
+                        if (
+                            !isset($statusTerbaru->gross_amount)
+                            || number_format((float) $statusTerbaru->gross_amount, 2, '.', '')
+                                !== number_format((float) $pembayaran->gross_amount, 2, '.', '')
+                        ) {
                             throw new RuntimeException(
-                                'Tagihan ini sudah lunas.'
+                                'Nominal transaksi tidak sesuai.'
                             );
                         }
 
-                        $pembayaranLama = PembayaranSpp::whereKey(
-                            $pembayaran->id
-                        )
-                            ->lockForUpdate()
-                            ->firstOrFail();
+                        DB::transaction(function () use ($pembayaran, $statusTerbaru, $status) {
+                            $pembayaranTerkunci = PembayaranSpp::whereKey($pembayaran->id)
+                                ->lockForUpdate()
+                                ->firstOrFail();
 
-                        // Memperbarui transaksi lama
-                        $pembayaranLama->update([
-                            'transaction_status' => $status,
-                        ]);
+                            $tagihanTerkunci = $pembayaranTerkunci->tagihanSpp()
+                                ->lockForUpdate()
+                                ->firstOrFail();
 
-                        // Membuat Order ID baru
-                        $orderIdBaru = 'SPP-' . $tagihanTerkunci->id . '-'
-                            . Str::upper(Str::random(12));
+                            $pembayaranTerkunci->update([
+                                'transaction_id' => $statusTerbaru->transaction_id
+                                    ?? $pembayaranTerkunci->transaction_id,
+                                'payment_method' => $statusTerbaru->payment_type
+                                    ?? $pembayaranTerkunci->payment_method,
+                                'transaction_status' => $status,
+                                'paid_at' => $statusTerbaru->settlement_time
+                                    ?? $statusTerbaru->transaction_time
+                                    ?? now(),
+                            ]);
 
-                        // Membuat transaksi pembayaran baru
-                        return PembayaranSpp::create([
-                            'tagihan_spp_id' => $tagihanTerkunci->id,
-                            'order_id' => $orderIdBaru,
-                            'gross_amount' => $tagihanTerkunci->nominal,
-                            'transaction_status' => 'pending',
-                        ]);
-                    });
+                            $tagihanTerkunci->update([
+                                'status' => 'lunas',
+                            ]);
+                        });
 
-                } else {
+                        return redirect()
+                            ->route('student.tagihan-spp.index')
+                            ->with('success', 'Pembayaran SPP berhasil. Tagihan sudah lunas.');
+                    }
 
-                    // Status lain perlu diperiksa lebih lanjut
-                    throw new RuntimeException(
-                        'Status transaksi belum dapat diproses: ' . $status
-                    );
+                    // Jika transaksi masih pending
+                    if ($status === 'pending') {
+                        return redirect()
+                            ->route('student.tagihan-spp.index')
+                            ->with('snap_token', $pembayaran->snap_token)
+                            ->with(
+                                'success',
+                                'Silakan lanjutkan pembayaran SPP.'
+                            );
+                    }
+
+                    /*
+                     * Jika transaksi lama sudah expire, cancel, atau deny,
+                     * buat transaksi baru dengan Order ID berbeda.
+                     */
+                    if (in_array($status, ['expire', 'cancel', 'deny'])) {
+                        $pembayaran = DB::transaction(function () use (
+                            $pembayaran,
+                            $status,
+                            $tagihan
+                        ) {
+                            $tagihanTerkunci = TagihanSpp::whereKey($tagihan->id)
+                                ->lockForUpdate()
+                                ->firstOrFail();
+
+                            // Pastikan tagihan belum lunas
+                            if ($tagihanTerkunci->status === 'lunas') {
+                                throw new RuntimeException(
+                                    'Tagihan ini sudah lunas.'
+                                );
+                            }
+
+                            $pembayaranLama = PembayaranSpp::whereKey(
+                                $pembayaran->id
+                            )
+                                ->lockForUpdate()
+                                ->firstOrFail();
+
+                            // Memperbarui transaksi lama
+                            $pembayaranLama->update([
+                                'transaction_status' => $status,
+                            ]);
+
+                            // Membuat Order ID baru
+                            $orderIdBaru = 'SPP-' . $tagihanTerkunci->id . '-'
+                                . Str::upper(Str::random(12));
+
+                            // Membuat transaksi pembayaran baru
+                            return PembayaranSpp::create([
+                                'tagihan_spp_id' => $tagihanTerkunci->id,
+                                'order_id' => $orderIdBaru,
+                                'gross_amount' => $tagihanTerkunci->nominal,
+                                'transaction_status' => 'pending',
+                            ]);
+                        });
+                    } else {
+                        // Status lain perlu diperiksa lebih lanjut
+                        throw new RuntimeException(
+                            'Status transaksi belum dapat diproses: ' . $status
+                        );
+                    }
                 }
             }
 
@@ -279,7 +226,6 @@ class CheckoutSppController extends Controller
                     'order_id' => $pembayaran->order_id,
                     'gross_amount' => (int) $pembayaran->gross_amount,
                 ],
-
                 'item_details' => [
                     [
                         'id' => 'SPP-' . $tagihan->id,
@@ -312,12 +258,14 @@ class CheckoutSppController extends Controller
                     'success',
                     'Transaksi berhasil dibuat. Silakan lanjutkan pembayaran.'
                 );
-
         } catch (Throwable $e) {
-
             Log::error('Gagal membuat transaksi SPP Midtrans', [
                 'tagihan_id' => $id,
                 'error' => $e->getMessage(),
+                'exception' => get_class($e),
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+                'trace' => $e->getTraceAsString(),
             ]);
 
             if ($e->getMessage() === 'Tagihan ini sudah lunas.') {

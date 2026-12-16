@@ -2,25 +2,38 @@
 
 namespace App\Http\Controllers\Teacher;
 
-use App\Http\Controllers\Controller;
+use Illuminate\Routing\Controller;
 use App\Models\Jadwal;
 use App\Models\PresensiSiswa;
 use App\Models\Kelas;
 use App\Models\MataPelajaran;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class AttendanceController extends Controller
 {
+    // Mengambil data guru yang sedang login
+    private function guruLogin()
+    {
+        $guru = Auth::user()->guru;
+        if (!$guru) {
+            abort(403, 'Data guru tidak ditemukan.');
+        }
+        return $guru;
+    }
+
     public function index()
     {
-        // Mengambil daftar jadwal beserta informasi terkait
+        $guru = $this->guruLogin();
+        // Hanya mengambil jadwal milik guru yang login
         $jadwal = Jadwal::with([
             'kelas',
             'guru',
             'mataPelajaran',
             'tahunAjaran'
         ])
+            ->where('guru_id', $guru->id)
             ->orderBy('hari')
             ->orderBy('jam_mulai')
             ->get();
@@ -29,19 +42,23 @@ class AttendanceController extends Controller
 
     public function create(Request $request, $jadwal)
     {
-        // Mengambil jadwal beserta data kelas, siswa, mata pelajaran, dan tahun ajaran
+        $guru = $this->guruLogin();
+        // Memastikan jadwal merupakan jadwal milik guru yang login
         $jadwal = Jadwal::with([
             'kelas.siswa',
             'mataPelajaran',
             'tahunAjaran'
-        ])->findOrFail($jadwal);
+        ])
+            ->where('guru_id', $guru->id)
+            ->findOrFail($jadwal);
         // Mengambil tanggal yang dipilih, default hari ini
         $tanggal = $request->input('tanggal', now()->toDateString());
-        // Mengambil presensi yang sudah tersimpan pada jadwal dan tanggal tersebut
+        // Mengambil presensi yang sudah tersimpan
         $presensi = PresensiSiswa::where('jadwal_id', $jadwal->id)
             ->whereDate('tanggal', $tanggal)
             ->get()
             ->keyBy('siswa_id');
+
         return view('teacher.attendance.create', compact(
             'jadwal',
             'tanggal',
@@ -51,6 +68,7 @@ class AttendanceController extends Controller
 
     public function store(Request $request, $jadwal)
     {
+        $guru = $this->guruLogin();
         // Validasi data presensi
         $validated = $request->validate([
             'tanggal' => 'required|date',
@@ -58,21 +76,32 @@ class AttendanceController extends Controller
             'presensi.*.status_kehadiran' => 'required|in:hadir,izin,sakit,alpa',
             'presensi.*.keterangan' => 'nullable|string',
         ]);
-        // Mengambil jadwal beserta siswa dalam kelas
-        $jadwal = Jadwal::with('kelas.siswa')->findOrFail($jadwal);
-        // Memastikan semua siswa yang dikirim berasal dari kelas pada jadwal
+        // Memastikan jadwal merupakan jadwal milik guru yang login
+        $jadwal = Jadwal::with('kelas.siswa')
+            ->where('guru_id', $guru->id)
+            ->findOrFail($jadwal);
+        // Mengambil ID seluruh siswa dalam kelas
         $idSiswaKelas = $jadwal->kelas->siswa->pluck('id')->toArray();
-        if (array_diff(array_keys($validated['presensi']), $idSiswaKelas)) {
+        // Memastikan siswa yang dikirim berasal dari kelas pada jadwal
+        $idSiswaInput = array_map(
+            'intval',
+            array_keys($validated['presensi'])
+        );
+        if (array_diff($idSiswaInput, $idSiswaKelas)) {
             return back()->withErrors([
                 'presensi' => 'Terdapat siswa yang tidak termasuk dalam kelas ini.'
             ])->withInput();
         }
         // Memastikan seluruh siswa kelas mendapatkan status presensi
-        if (count($validated['presensi']) !== count($idSiswaKelas)) {
+        if (
+            count($idSiswaInput) !== count($idSiswaKelas) ||
+            array_diff($idSiswaKelas, $idSiswaInput)
+        ) {
             return back()->withErrors([
                 'presensi' => 'Semua siswa harus memiliki status kehadiran.'
             ])->withInput();
         }
+
         // Menyimpan atau memperbarui presensi siswa
         DB::transaction(function () use ($validated, $jadwal) {
             foreach ($validated['presensi'] as $siswaId => $data) {
@@ -89,6 +118,7 @@ class AttendanceController extends Controller
                 );
             }
         });
+
         return redirect()
             ->route('teacher.attendance.index')
             ->with('success', 'Presensi siswa berhasil disimpan.');
@@ -96,6 +126,7 @@ class AttendanceController extends Controller
 
     public function report(Request $request)
     {
+        $guru = $this->guruLogin();
         // Validasi filter laporan
         $validated = $request->validate([
             'kelas_id' => 'nullable|exists:kelas,id',
@@ -103,15 +134,31 @@ class AttendanceController extends Controller
             'tanggal_mulai' => 'nullable|date',
             'tanggal_selesai' => 'nullable|date|after_or_equal:tanggal_mulai',
         ]);
-        // Mengambil daftar kelas untuk filter
-        $kelasList = Kelas::orderBy('nama_kelas')->get();
-        // Mengambil daftar mata pelajaran untuk filter
-        $mataPelajaranList = MataPelajaran::orderBy('nama_mapel')->get();
-        // Query dasar data presensi
+
+        // Mengambil kelas yang terdapat pada jadwal guru
+        $kelasList = Kelas::whereIn(
+            'id',
+            Jadwal::select('kelas_id')
+                ->where('guru_id', $guru->id)
+        )
+            ->orderBy('nama_kelas')
+            ->get();
+
+        // Mengambil mata pelajaran yang terdapat pada jadwal guru
+        $mataPelajaranList = MataPelajaran::whereIn(
+            'id',
+            Jadwal::select('mata_pelajaran_id')
+                ->where('guru_id', $guru->id)
+        )
+            ->orderBy('nama_mapel')
+            ->get();
+
+        // Query dasar hanya untuk presensi dari jadwal guru
         $query = PresensiSiswa::query()
             ->join('siswa', 'presensi_siswa.siswa_id', '=', 'siswa.id')
+            ->join('jadwal', 'presensi_siswa.jadwal_id', '=', 'jadwal.id')
             ->join('kelas', 'jadwal.kelas_id', '=', 'kelas.id')
-            ->join('jadwal', 'presensi_siswa.jadwal_id', '=', 'jadwal.id');
+            ->where('jadwal.guru_id', $guru->id);
         // Filter berdasarkan kelas
         if ($request->filled('kelas_id')) {
             $query->where('jadwal.kelas_id', $validated['kelas_id']);
@@ -148,6 +195,7 @@ class AttendanceController extends Controller
                 SUM(CASE WHEN presensi_siswa.status_kehadiran = 'alpa' THEN 1 ELSE 0 END) as total_alpa
             ")
             ->first();
+
         // Mengambil rekap presensi setiap siswa
         $rekap = (clone $query)
             ->select(
@@ -170,7 +218,7 @@ class AttendanceController extends Controller
             )
             ->orderBy('siswa.nama')
             ->get();
-        // Mengirim data ke halaman laporan
+
         return view('teacher.attendance.report', [
             'kelasList' => $kelasList,
             'mataPelajaranList' => $mataPelajaranList,

@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Admin;
 
 use Illuminate\Http\Request;
-use App\Http\Controllers\Controller;
+use Illuminate\Routing\Controller;
 use App\Models\Kelas;
-use App\Models\User;
+use App\Models\Guru;
+use App\Models\TahunAjaran;
+use Illuminate\Validation\Rule;
 
 class KelasController extends Controller
 {
@@ -17,18 +19,26 @@ class KelasController extends Controller
 
     public function create()
     {
-        return view('admin.class.create');
+        $guru = Guru::all();
+        $tahunAjaran = TahunAjaran::all();
+        return view('admin.class.create', compact('guru', 'tahunAjaran'));
     }
 
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'nama' => 'required|string|max:255|unique:kelas,nama',
-            'deskripsi' => 'nullable|string',
+            'nama_kelas' => [
+                'required',
+                'string',
+                'max:255',
+                Rule::unique('kelas', 'nama_kelas')
+                    ->where('tahun_ajaran_id', $request->tahun_ajaran_id),
+            ],
+            'tingkat' => 'required|in:X,XI,XII',
+            'wali_kelas_id' => 'nullable|exists:guru,id',
+            'tahun_ajaran_id' => 'required|exists:tahun_ajaran,id',
         ]);
-
         Kelas::create($validated);
-
         return redirect()
             ->route('admin.class.index')
             ->with('success', 'Data kelas berhasil ditambahkan.');
@@ -43,20 +53,29 @@ class KelasController extends Controller
     public function edit($id)
     {
         $kelas = Kelas::findOrFail($id);
-        return view('admin.class.edit', compact('kelas'));
+        $guru = Guru::all();
+        $tahunAjaran = TahunAjaran::all();
+        return view('admin.class.edit', compact('kelas', 'guru', 'tahunAjaran'));
     }
+
 
     public function update(Request $request, $id)
     {
         $kelas = Kelas::findOrFail($id);
-
         $validated = $request->validate([
-            'nama' => 'required|string|max:255|unique:kelas,nama,' . $kelas->id,
-            'deskripsi' => 'nullable|string',
+            'nama_kelas' => [
+                'required',
+                'string',
+                'max:255',
+                Rule::unique('kelas', 'nama_kelas')
+                    ->where('tahun_ajaran_id', $request->tahun_ajaran_id)
+                    ->ignore($kelas->id),
+            ],
+            'tingkat' => 'required|in:X,XI,XII',
+            'wali_kelas_id' => 'nullable|exists:guru,id',
+            'tahun_ajaran_id' => 'required|exists:tahun_ajaran,id',
         ]);
-
         $kelas->update($validated);
-
         return redirect()
             ->route('admin.class.index')
             ->with('success', 'Data kelas berhasil diperbarui.');

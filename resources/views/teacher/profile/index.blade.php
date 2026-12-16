@@ -8,7 +8,6 @@
                     <div class="float-end">
                         <ol class="breadcrumb">
                             <li class="breadcrumb-item"><a href="#">Sistem Akademik</a></li>
-                            <li class="breadcrumb-item"><a href="#">Data Guru</a></li>
                             <li class="breadcrumb-item active">Profil Saya</li>
                         </ol>
                     </div>
@@ -28,7 +27,15 @@
                                 <div class="col-lg-4 align-self-center mb-3 mb-lg-0">
                                     <div class="met-profile-main">
                                         <div class="met-profile-main-pic">
-                                            <img src="{{ asset('assets/images/users/user-4.jpg') }}" alt="" height="110" class="rounded-circle">
+                                            <img
+                                                src="{{ $guru->foto
+                                                    ? asset('storage/foto-guru/' . $guru->foto)
+                                                    : asset('admin/images/users/user-4.jpg') }}"
+                                                alt="Foto {{ $guru->nama }}"
+                                                height="110"
+                                                width="110"
+                                                class="rounded-circle"
+                                                style="object-fit: cover;">
                                             <span class="met-profile_main-pic-change">
                                                 <i class="fas fa-camera"></i>
                                             </span>
@@ -73,13 +80,6 @@
                                 <div class="row align-items-center">
                                     <div class="col">
                                         <h4 class="card-title">Informasi Pribadi</h4>
-                                    </div>
-                                    <div class="col-auto">
-                                        <a href="{{ route('teacher.profile.edit') }}"
-                                            class="btn btn-primary btn-sm">
-                                            <i class="las la-edit"></i>
-                                            Edit Profil
-                                        </a>
                                     </div>
                                 </div>
                             </div>

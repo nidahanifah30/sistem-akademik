@@ -2,16 +2,22 @@
 
 namespace App\Http\Controllers\Student;
 
-use App\Http\Controllers\Controller;
-use App\Models\Siswa;
+use Illuminate\Routing\Controller;
 use App\Models\Jadwal;
+use Illuminate\Support\Facades\Auth;
+use RuntimeException;
 
 class ScheduleController extends Controller
 {
     public function index()
     {
-        // Mengambil data siswa sementara
-        $siswa = Siswa::findOrFail(1);
+        // Mengambil data siswa berdasarkan akun yang sedang login
+        $user = Auth::user();
+        $siswa = $user->siswa;
+        if (!$siswa) {
+            throw new RuntimeException('Data siswa tidak ditemukan untuk akun ini.');
+        }
+
         // Mengambil jadwal berdasarkan kelas siswa
         $jadwal = Jadwal::with([
             'kelas',
@@ -23,6 +29,7 @@ class ScheduleController extends Controller
             ->orderBy('hari')
             ->orderBy('jam_mulai')
             ->get();
+
         return view('student.schedule.index', compact(
             'siswa',
             'jadwal'

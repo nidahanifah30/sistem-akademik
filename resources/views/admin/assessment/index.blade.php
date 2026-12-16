@@ -28,8 +28,8 @@
                                 <h4 class="card-title">Daftar Nilai Siswa</h4>
                             </div>
                             <div class="col-auto">
-                                <a href="{{ route('admin.assessment.create') }}" class="btn btn-primary btn-sm">
-                                    <i class="las la-plus me-1"></i>Tambah Nilai
+                                <a href="{{ route('admin.assessment.report') }}" class="btn btn-primary btn-sm">
+                                    <i class="las la-chart-bar me-1"></i>Rekap Penilaian
                                 </a>
                             </div>
                         </div>
@@ -77,6 +77,22 @@
                                                 @else
                                                     <span class="badge bg-secondary">Draft</span>
                                                 @endif
+
+                                                <form action="{{ route('admin.assessment.publish', $item->id) }}"
+                                                    method="POST" class="mt-2">
+                                                    @csrf
+                                                    @method('PATCH')
+
+                                                    @if ($item->status_publikasi)
+                                                        <button type="submit" class="btn btn-secondary btn-sm">
+                                                            Batalkan Publikasi
+                                                        </button>
+                                                    @else
+                                                        <button type="submit" class="btn btn-success btn-sm">
+                                                            Publikasikan
+                                                        </button>
+                                                    @endif
+                                                </form>
                                             </td>
                                             <td class="text-center">
                                                 <form action="{{ route('admin.assessment.destroy', $item->id) }}" method="POST" id="delete-form-{{ $item->id }}" class="d-inline">

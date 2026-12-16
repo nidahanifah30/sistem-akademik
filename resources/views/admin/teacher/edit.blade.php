@@ -27,7 +27,7 @@
                         <p class="text-muted mb-0">Silakan perbarui informasi guru berikut.</p>
                     </div><!--end card-header-->
                     <div class="card-body">  
-                        <form action="{{ route('admin.teacher.update', $guru->id) }}" method="POST">
+                        <form action="{{ route('admin.teacher.update', $guru->id) }}" method="POST" enctype="multipart/form-data">
                             @csrf
                             @method('PUT')
                             <div class="mb-3 row">
@@ -53,7 +53,7 @@
                                 <div class="col-sm-8">
                                     <input class="form-control @error('nip') is-invalid @enderror"
                                         type="text" name="nip" id="nip"
-                                        value="{{ old('nip') }}" placeholder="Masukkan NIP">
+                                        value="{{ old('nip', $guru->nip) }}" placeholder="Masukkan NIP">
                                     @error('nip')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
@@ -64,10 +64,44 @@
                                 <div class="col-sm-8">
                                     <input class="form-control @error('nama') is-invalid @enderror"
                                         type="text" name="nama" id="nama"
-                                        value="{{ old('nama') }}" placeholder="Masukkan nama lengkap">
+                                        value="{{ old('nama', $guru->nama) }}" placeholder="Masukkan nama lengkap">
                                     @error('nama')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
+                                </div>
+                            </div>
+                            <!-- FOTO GURU -->
+                            <div class="mb-3 row">
+                                <label for="foto" class="col-sm-2 col-form-label text-end">
+                                    Foto Guru
+                                </label>
+                                <div class="col-sm-8">
+                                    <!-- Foto saat ini -->
+                                    @if ($guru->foto)
+                                        <div class="mb-3">
+                                            <img src="{{ asset('storage/foto-guru/' . $guru->foto) }}"
+                                                alt="Foto {{ $guru->nama }}"
+                                                class="rounded border"
+                                                style="width: 120px; height: 120px; object-fit: cover;">
+                                            <p class="text-muted mt-1 mb-0">Foto saat ini</p>
+                                        </div>
+                                    @else
+                                        <p class="text-muted">Belum ada foto.</p>
+                                    @endif
+
+                                    <!-- Upload foto baru -->
+                                    <input type="file"
+                                        name="foto"
+                                        id="foto"
+                                        accept=".jpg,.jpeg,.png"
+                                        class="form-control @error('foto') is-invalid @enderror">
+                                    @error('foto')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                    <small class="text-muted">
+                                        Kosongkan jika tidak ingin mengganti foto.
+                                        Format JPG, JPEG, PNG. Maksimal 2 MB.
+                                    </small>
                                 </div>
                             </div>
                             <div class="mb-3 row">
@@ -76,10 +110,10 @@
                                     <select name="jenis_kelamin" id="jenis_kelamin"
                                         class="form-select @error('jenis_kelamin') is-invalid @enderror">
                                         <option value="">-- Pilih Jenis Kelamin --</option>
-                                        <option value="L" {{ old('jenis_kelamin') == 'L' ? 'selected' : '' }}>
+                                        <option value="L" {{ old('jenis_kelamin', $guru->jenis_kelamin) == 'L' ? 'selected' : '' }}>
                                             Laki-laki
                                         </option>
-                                        <option value="P" {{ old('jenis_kelamin') == 'P' ? 'selected' : '' }}>
+                                        <option value="P" {{ old('jenis_kelamin', $guru->jenis_kelamin) == 'P' ? 'selected' : '' }}>
                                             Perempuan
                                         </option>
                                     </select>
@@ -93,22 +127,41 @@
                                 <div class="col-sm-8">
                                     <input class="form-control @error('no_telepon') is-invalid @enderror"
                                         type="text" name="no_telepon" id="no_telepon"
-                                        value="{{ old('no_telepon') }}" placeholder="Masukkan nomor telepon">
+                                        value="{{ old('no_telepon', $guru->no_telepon) }}" placeholder="Masukkan nomor telepon">
                                     @error('no_telepon')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
                                 </div>
                             </div>
+
+                            <!-- Alamat -->
+                            <div class="mb-3 row">
+                                <label for="alamat" class="col-sm-2 col-form-label text-end">
+                                    Alamat
+                                </label>
+                                <div class="col-sm-8">
+                                    <textarea
+                                        class="form-control @error('alamat') is-invalid @enderror"
+                                        name="alamat"
+                                        id="alamat"
+                                        rows="3"
+                                        placeholder="Masukkan alamat lengkap">{{ old('alamat', $guru->alamat) }}</textarea>
+                                    @error('alamat')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                            </div>
+
                             <div class="mb-3 row">
                                 <label for="status" class="col-sm-2 col-form-label text-end">Status</label>
                                 <div class="col-sm-8">
                                     <select name="status" id="status"
                                         class="form-select @error('status') is-invalid @enderror">
                                         <option value="">-- Pilih Status --</option>
-                                        <option value="aktif" {{ old('status') == 'aktif' ? 'selected' : '' }}>
+                                        <option value="aktif" {{ old('status', $guru->status) == 'aktif' ? 'selected' : '' }}>
                                             Aktif
                                         </option>
-                                        <option value="tidak aktif" {{ old('status') == 'tidak aktif' ? 'selected' : '' }}>
+                                        <option value="tidak aktif" {{ old('status', $guru->status) == 'tidak aktif' ? 'selected' : '' }}>
                                             Tidak Aktif
                                         </option>
                                     </select>

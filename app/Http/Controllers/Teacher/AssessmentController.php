@@ -2,25 +2,38 @@
 
 namespace App\Http\Controllers\Teacher;
 
-use App\Http\Controllers\Controller;
+use Illuminate\Routing\Controller;
 use App\Models\Jadwal;
 use App\Models\Nilai;
 use App\Models\Kelas;
 use App\Models\MataPelajaran;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class AssessmentController extends Controller
 {
+    // Mengambil data guru yang sedang login
+    private function guruLogin()
+    {
+        $guru = Auth::user()->guru;
+        if (!$guru) {
+            abort(403, 'Data guru tidak ditemukan.');
+        }
+        return $guru;
+    }
+
     public function index()
     {
-        // Mengambil daftar jadwal beserta informasi terkait
+        $guru = $this->guruLogin();
+        // Hanya mengambil jadwal milik guru yang login
         $jadwal = Jadwal::with([
             'kelas',
             'guru',
             'mataPelajaran',
             'tahunAjaran'
         ])
+            ->where('guru_id', $guru->id)
             ->orderBy('hari')
             ->orderBy('jam_mulai')
             ->get();
@@ -29,12 +42,15 @@ class AssessmentController extends Controller
 
     public function create($jadwal)
     {
-        // Mengambil jadwal beserta data kelas dan siswa
+        $guru = $this->guruLogin();
+        // Memastikan jadwal merupakan jadwal milik guru yang login
         $jadwal = Jadwal::with([
             'kelas.siswa',
             'mataPelajaran',
             'tahunAjaran'
-        ])->findOrFail($jadwal);
+        ])
+            ->where('guru_id', $guru->id)
+            ->findOrFail($jadwal);
         // Mengambil nilai siswa yang sudah tersimpan
         $nilai = Nilai::where('jadwal_id', $jadwal->id)
             ->get()
@@ -47,6 +63,7 @@ class AssessmentController extends Controller
 
     public function store(Request $request, $jadwal)
     {
+        $guru = $this->guruLogin();
         // Validasi data nilai
         $validated = $request->validate([
             'nilai' => 'required|array',
@@ -54,8 +71,10 @@ class AssessmentController extends Controller
             'nilai.*.nilai_uts' => 'required|numeric|min:0|max:100',
             'nilai.*.nilai_uas' => 'required|numeric|min:0|max:100',
         ]);
-        // Mengambil jadwal beserta siswa dalam kelas
-        $jadwal = Jadwal::with('kelas.siswa')->findOrFail($jadwal);
+        // Memastikan jadwal merupakan jadwal milik guru yang login
+        $jadwal = Jadwal::with('kelas.siswa')
+            ->where('guru_id', $guru->id)
+            ->findOrFail($jadwal);
         // Mengambil ID seluruh siswa dalam kelas
         $idSiswaKelas = $jadwal->kelas->siswa->pluck('id')->toArray();
         // Memastikan siswa yang dikirim berasal dari kelas pada jadwal
@@ -69,11 +88,15 @@ class AssessmentController extends Controller
             ])->withInput();
         }
         // Memastikan seluruh siswa mendapatkan nilai
-        if (count($validated['nilai']) !== count($idSiswaKelas)) {
+        if (
+            count($idSiswaInput) !== count($idSiswaKelas) ||
+            array_diff($idSiswaKelas, $idSiswaInput)
+        ) {
             return back()->withErrors([
                 'nilai' => 'Semua siswa harus memiliki nilai.'
             ])->withInput();
         }
+
         // Menyimpan atau memperbarui nilai siswa
         DB::transaction(function () use ($validated, $jadwal) {
             foreach ($validated['nilai'] as $siswaId => $data) {
@@ -85,13 +108,13 @@ class AssessmentController extends Controller
                     2
                 );
                 // Konversi nilai angka menjadi nilai huruf
-                if ($nilaiAkhir >= 90) {
+                if ($nilaiAkhir >= 85) {
                     $nilaiHuruf = 'A';
-                } elseif ($nilaiAkhir >= 80) {
+                } elseif ($nilaiAkhir >= 75) {
                     $nilaiHuruf = 'B';
-                } elseif ($nilaiAkhir >= 70) {
+                } elseif ($nilaiAkhir >= 65) {
                     $nilaiHuruf = 'C';
-                } elseif ($nilaiAkhir >= 60) {
+                } elseif ($nilaiAkhir >= 50) {
                     $nilaiHuruf = 'D';
                 } else {
                     $nilaiHuruf = 'E';
@@ -113,6 +136,7 @@ class AssessmentController extends Controller
                 );
             }
         });
+
         return redirect()
             ->route('teacher.assessment.index')
             ->with('success', 'Nilai siswa berhasil disimpan.');
@@ -120,21 +144,35 @@ class AssessmentController extends Controller
 
     public function report(Request $request)
     {
+        $guru = $this->guruLogin();
         // Validasi filter laporan
         $validated = $request->validate([
             'kelas_id' => 'nullable|exists:kelas,id',
             'mata_pelajaran_id' => 'nullable|exists:mata_pelajaran,id',
         ]);
-        // Mengambil daftar kelas untuk filter
-        $kelasList = Kelas::orderBy('nama_kelas')->get();
-        // Mengambil daftar mata pelajaran untuk filter
-        $mataPelajaranList = MataPelajaran::orderBy('nama_mapel')->get();
-        // Query dasar data penilaian
+        // Mengambil kelas yang terdapat pada jadwal guru
+        $kelasList = Kelas::whereIn(
+            'id',
+            Jadwal::select('kelas_id')
+                ->where('guru_id', $guru->id)
+        )
+            ->orderBy('nama_kelas')
+            ->get();
+        // Mengambil mata pelajaran yang terdapat pada jadwal guru
+        $mataPelajaranList = MataPelajaran::whereIn(
+            'id',
+            Jadwal::select('mata_pelajaran_id')
+                ->where('guru_id', $guru->id)
+        )
+            ->orderBy('nama_mapel')
+            ->get();
+        // Query dasar hanya untuk penilaian dari jadwal guru
         $query = Nilai::query()
             ->join('siswa', 'nilai.siswa_id', '=', 'siswa.id')
             ->join('jadwal', 'nilai.jadwal_id', '=', 'jadwal.id')
             ->join('kelas', 'jadwal.kelas_id', '=', 'kelas.id')
-            ->join('mata_pelajaran', 'jadwal.mata_pelajaran_id', '=', 'mata_pelajaran.id');
+            ->join('mata_pelajaran', 'jadwal.mata_pelajaran_id', '=', 'mata_pelajaran.id')
+            ->where('jadwal.guru_id', $guru->id);
         // Filter berdasarkan kelas
         if ($request->filled('kelas_id')) {
             $query->where('jadwal.kelas_id', $validated['kelas_id']);
@@ -146,6 +184,7 @@ class AssessmentController extends Controller
                 $validated['mata_pelajaran_id']
             );
         }
+
         // Menghitung ringkasan nilai
         $ringkasan = (clone $query)
             ->whereNotNull('nilai.nilai_akhir')
@@ -156,6 +195,7 @@ class AssessmentController extends Controller
                 MIN(nilai.nilai_akhir) as nilai_terendah
             ')
             ->first();
+
         // Mengambil rekap penilaian setiap siswa
         $rekap = (clone $query)
             ->select(
@@ -173,7 +213,7 @@ class AssessmentController extends Controller
             )
             ->orderBy('siswa.nama')
             ->get();
-        // Mengirim data ke halaman laporan
+
         return view('teacher.assessment.report', [
             'kelasList' => $kelasList,
             'mataPelajaranList' => $mataPelajaranList,

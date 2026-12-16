@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
@@ -11,6 +12,7 @@ class AuthController extends Controller
     {
         return view('auth.login');
     }
+
 
     public function login(Request $request)
     {
@@ -23,14 +25,15 @@ class AuthController extends Controller
         ]);
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
+
             $request->session()->regenerate();
 
-            $role = $request->user()->role;
+            $user = Auth::user();
 
-            return match ($role) {
+            return match ($user->role) {
                 'admin' => redirect()->intended(route('admin.dashboard')),
-                'guru'  => redirect()->intended(route('teacher')),
-                'siswa' => redirect()->intended(route('student.schedule.index')),
+                'guru' => redirect()->route('teacher.dashboard'),
+                'siswa' => redirect()->route('student.dashboard'),
                 default => $this->invalidRoleLogout($request),
             };
         }
@@ -41,6 +44,7 @@ class AuthController extends Controller
                 'username' => 'Username / NIP / NIS atau password tidak sesuai.',
             ]);
     }
+
 
     public function logout(Request $request)
     {

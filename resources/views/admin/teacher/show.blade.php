@@ -30,6 +30,19 @@
                             <table class="table table-bordered mb-0">
                                 <tbody>
                                     <tr>
+                                        <th width="30%">Foto Guru</th>
+                                        <td>
+                                            @if ($guru->foto)
+                                                <img src="{{ asset('storage/foto-guru/' . $guru->foto) }}"
+                                                    alt="Foto {{ $guru->nama }}"
+                                                    class="rounded border"
+                                                    style="width: 150px; height: 150px; object-fit: cover;">
+                                            @else
+                                                <span class="text-muted">Belum ada foto</span>
+                                            @endif
+                                        </td>
+                                    </tr>
+                                    <tr>
                                         <th width="30%">Akun Pengguna</th>
                                         <td>{{ $guru->user->name }}</td>
                                     </tr>

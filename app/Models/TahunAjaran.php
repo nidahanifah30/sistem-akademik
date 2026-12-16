@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class TahunAjaran extends Model
 {
-    protected $table = 'tahun_ajarans';
+    protected $table = 'tahun_ajaran';
 
     protected $fillable = [
         'nama_tahun_ajaran',

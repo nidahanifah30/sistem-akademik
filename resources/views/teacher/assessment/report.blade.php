@@ -168,17 +168,8 @@
                             <div class="col">
                                 <h4 class="card-title">Rekap Nilai Siswa</h4>
                             </div>
-                            <div class="col-auto">
-                                <button type="button"
-                                    class="btn btn-primary"
-                                    onclick="window.print()">
-                                    <i class="las la-print"></i>
-                                    Cetak Laporan
-                                </button>
-                            </div>
                         </div>
                     </div>
-
                     <div class="card-body">
                         <div class="table-responsive">
                             <table class="table" id="datatable_1">

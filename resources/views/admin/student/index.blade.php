@@ -39,6 +39,7 @@
                                     <tr>
                                         <th>No</th>
                                         <th>NIS</th>
+                                        <th>Foto</th>
                                         <th>NISN</th>
                                         <th>Nama</th>
                                         <th>Kelas</th>
@@ -52,6 +53,16 @@
                                         <tr>
                                             <td>{{ $index + 1 }}</td>
                                             <td>{{ $item->nis }}</td>
+                                            <td class="text-center">
+                                                @if ($item->foto)
+                                                    <img src="{{ asset('storage/foto-siswa/' . $item->foto) }}"
+                                                        alt="Foto {{ $item->nama }}"
+                                                        class="rounded-circle"
+                                                        style="width: 50px; height: 50px; object-fit: cover;">
+                                                @else
+                                                    <span class="text-muted">Belum ada foto</span>
+                                                @endif
+                                            </td>
                                             <td>{{ $item->nisn ?? '-' }}</td>
                                             <td>{{ $item->nama }}</td>
                                             <td>{{ $item->kelas->nama_kelas ?? '-' }}</td>
@@ -60,10 +71,8 @@
                                             <td class="text-center">
                                                 <a href="{{ route('admin.student.show', $item->id) }}" 
                                                     class="btn btn-info btn-sm">Lihat</a>
-
                                                 <a href="{{ route('admin.student.edit', $item->id) }}" 
                                                     class="btn btn-sm btn-warning">Ubah</a>
-
                                                 <form action="{{ route('admin.student.destroy', $item->id) }}"
                                                     method="POST" class="d-inline"
                                                     onsubmit="return confirm('Yakin ingin menghapus data siswa ini?')">
@@ -77,7 +86,7 @@
                                         </tr>
                                     @empty
                                         <tr>
-                                            <td colspan="8" class="text-center">
+                                            <td colspan="9" class="text-center">
                                                 Belum ada data siswa.
                                             </td>
                                         </tr>

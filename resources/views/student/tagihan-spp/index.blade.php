@@ -203,7 +203,6 @@
             <button type="button" class="btn-close text-reset p-0 m-0 align-self-center"
                 data-bs-dismiss="offcanvas" aria-label="Close"></button>
         </div>
-
         <div class="offcanvas-body">
             <h6>Account Settings</h6>
             <div class="p-2 text-start mt-3">
@@ -211,30 +210,25 @@
                     <input class="form-check-input" type="checkbox" id="settings-switch1">
                     <label class="form-check-label" for="settings-switch1">Auto updates</label>
                 </div>
-
                 <div class="form-check form-switch mb-2">
                     <input class="form-check-input" type="checkbox" id="settings-switch2" checked>
                     <label class="form-check-label" for="settings-switch2">Location Permission</label>
                 </div>
-
                 <div class="form-check form-switch">
                     <input class="form-check-input" type="checkbox" id="settings-switch3">
                     <label class="form-check-label" for="settings-switch3">Show offline Contacts</label>
                 </div>
             </div>
-
             <h6>General Settings</h6>
             <div class="p-2 text-start mt-3">
                 <div class="form-check form-switch mb-2">
                     <input class="form-check-input" type="checkbox" id="settings-switch4">
                     <label class="form-check-label" for="settings-switch4">Show me Online</label>
                 </div>
-
                 <div class="form-check form-switch mb-2">
                     <input class="form-check-input" type="checkbox" id="settings-switch5" checked>
                     <label class="form-check-label" for="settings-switch5">Status visible to all</label>
                 </div>
-
                 <div class="form-check form-switch">
                     <input class="form-check-input" type="checkbox" id="settings-switch6">
                     <label class="form-check-label" for="settings-switch6">Notifications Popup</label>
@@ -245,6 +239,18 @@
     <!--end Rightbar/offcanvas-->
 
     {{-- Script Midtrans --}}
+    @if (session('error'))
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Pembayaran Gagal',
+                    text: @json(session('error')),
+                });
+            });
+        </script>
+    @endif
+    {{-- Script Midtrans --}}
     @if (session('snap_token'))
         <script
             src="https://app.sandbox.midtrans.com/snap/snap.js"
@@ -252,10 +258,20 @@
         </script>
 
         <script>
-            window.onload = function() {
-                snap.pay(@json(session('snap_token')), {
+            document.addEventListener('DOMContentLoaded', function() {
+                const snapToken = @json(session('snap_token'));
+                if (typeof window.snap === 'undefined') {
+                    console.error('Midtrans Snap gagal dimuat.');
+                    alert('Layanan pembayaran gagal dimuat. Periksa koneksi atau konfigurasi Midtrans.');
+                    return;
+                }
+                if (!snapToken) {
+                    console.error('Snap Token tidak tersedia.');
+                    return;
+                }
+                window.snap.pay(snapToken, {
                     onSuccess: function(result) {
-                        alert('Pembayaran berhasil diproses. Status akan diperbarui setelah dikonfirmasi Midtrans.');
+                        alert('Pembayaran berhasil diproses.');
                         window.location.reload();
                     },
                     onPending: function(result) {
@@ -263,13 +279,14 @@
                         window.location.reload();
                     },
                     onError: function(result) {
+                        console.error('Midtrans Error:', result);
                         alert('Terjadi kesalahan saat memproses pembayaran.');
                     },
                     onClose: function() {
                         console.log('Jendela pembayaran ditutup.');
                     }
                 });
-            };
+            });
         </script>
     @endif
 @endsection

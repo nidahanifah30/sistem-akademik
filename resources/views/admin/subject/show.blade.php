@@ -31,26 +31,26 @@
                                 <tbody>
                                     <tr>
                                         <th width="30%">Kode Mapel</th>
-                                        <td>{{ $subject->kode_mapel }}</td>
+                                        <td>{{ $mataPelajaran->kode_mapel }}</td>
                                     </tr>
                                     <tr>
                                         <th>Nama Mata Pelajaran</th>
-                                        <td>{{ $subject->nama_mapel }}</td>
+                                        <td>{{ $mataPelajaran->nama_mapel }}</td>
                                     </tr>
                                     <tr>
                                         <th>Jumlah Jam</th>
-                                        <td>{{ $subject->jumlah_jam }} Jam</td>
+                                        <td>{{ $mataPelajaran->jumlah_jam }} Jam</td>
                                     </tr>
                                     <tr>
                                         <th>Deskripsi</th>
-                                        <td>{{ $subject->deskripsi ?? '-' }}</td>
+                                        <td>{{ $mataPelajaran->deskripsi ?? '-' }}</td>
                                     </tr>
                                 </tbody>
                             </table>
                         </div>
                         <div class="mt-3 text-end">
                             <a href="{{ route('admin.subject.index') }}" class="btn btn-secondary">Kembali</a>
-                            <a href="{{ route('admin.subject.edit', $subject->id) }}" class="btn btn-warning">Ubah</a>
+                            <a href="{{ route('admin.subject.edit', $mataPelajaran->id) }}" class="btn btn-warning">Ubah</a>
                         </div>
                     </div><!--end card-body-->
                 </div><!--end card-->

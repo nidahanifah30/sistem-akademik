@@ -1,4 +1,4 @@
-@extends('teacher.layouts.app')
+@extends('student.layouts.app')
 @section('content')
     <div class="container-fluid">
         <!-- Page-Title -->
@@ -101,14 +101,6 @@
                         <div class="row align-items-center">
                             <div class="col">
                                 <h4 class="card-title">Rincian Rekap Nilai Akademik</h4>
-                            </div>
-                            <div class="col-auto">
-                                <button type="button"
-                                    class="btn btn-primary"
-                                    onclick="window.print()">
-                                    <i class="las la-print"></i>
-                                    Cetak Laporan
-                                </button>
                             </div>
                         </div>
                     </div>

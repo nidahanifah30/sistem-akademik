@@ -1,17 +1,24 @@
 <?php
 
 namespace App\Http\Controllers\Student;
-
-use App\Http\Controllers\Controller;
-use App\Models\Siswa;
+use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use App\Models\Nilai;
+use RuntimeException;
 
 class AssessmentController extends Controller
 {
     public function index()
     {
-        // Mengambil data siswa sementara
-        $siswa = Siswa::findOrFail(1);
+        // Mengambil akun yang sedang login
+        $user = Auth::user();
+        // Mengambil data siswa berdasarkan akun
+        $siswa = $user->siswa;
+        if (!$siswa) {
+            throw new RuntimeException(
+                'Data siswa tidak ditemukan untuk akun ini.'
+            );
+        }
         // Mengambil nilai siswa yang sudah dipublikasikan
         $nilai = Nilai::with([
             'jadwal.mataPelajaran',
@@ -30,8 +37,16 @@ class AssessmentController extends Controller
 
     public function report()
     {
-        // Mengambil data siswa sementara
-        $siswa = Siswa::findOrFail(1);
+        // Mengambil akun yang sedang login
+        $user = Auth::user();
+        // Mengambil data siswa berdasarkan akun
+        $siswa = $user->siswa;
+        if (!$siswa) {
+            throw new RuntimeException(
+                'Data siswa tidak ditemukan untuk akun ini.'
+            );
+        }
+
         // Mengambil nilai yang sudah dipublikasikan
         $nilai = Nilai::with([
             'jadwal.mataPelajaran',
@@ -41,11 +56,13 @@ class AssessmentController extends Controller
             ->where('siswa_id', $siswa->id)
             ->where('status_publikasi', true)
             ->get();
+
         // Menghitung ringkasan nilai
         $rataRata = round($nilai->avg('nilai_akhir') ?? 0, 2);
         $nilaiTertinggi = $nilai->max('nilai_akhir') ?? 0;
         $nilaiTerendah = $nilai->min('nilai_akhir') ?? 0;
         $totalMapel = $nilai->count();
+
         return view('student.assessment.report', compact(
             'siswa',
             'nilai',

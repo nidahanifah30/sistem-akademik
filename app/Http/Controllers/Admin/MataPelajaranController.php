@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use Illuminate\Http\Request;
-use App\Http\Controllers\Controller;
+use Illuminate\Routing\Controller;
 use App\Models\MataPelajaran;
-use App\Models\User;
+use Illuminate\Validation\Rule;
 
 class MataPelajaranController extends Controller
 {
@@ -23,13 +23,12 @@ class MataPelajaranController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'kode' => 'required|string|max:255|unique:mata_pelajaran,kode',
-            'nama' => 'required|string|max:255',
+            'kode_mapel' => 'required|string|max:255|unique:mata_pelajaran,kode_mapel',
+            'nama_mapel' => 'required|string|max:255',
+            'jumlah_jam' => 'required|integer|min:1',
             'deskripsi' => 'nullable|string',
         ]);
-
         MataPelajaran::create($validated);
-
         return redirect()
             ->route('admin.subject.index')
             ->with('success', 'Data mata pelajaran berhasil ditambahkan.');
@@ -50,15 +49,19 @@ class MataPelajaranController extends Controller
     public function update(Request $request, $id)
     {
         $mataPelajaran = MataPelajaran::findOrFail($id);
-
         $validated = $request->validate([
-            'kode' => 'required|string|max:255|unique:mata_pelajaran,kode,' . $mataPelajaran->id,
-            'nama' => 'required|string|max:255',
+            'kode_mapel' => [
+                'required',
+                'string',
+                'max:255',
+                Rule::unique('mata_pelajaran', 'kode_mapel')
+                    ->ignore($mataPelajaran->id),
+            ],
+            'nama_mapel' => 'required|string|max:255',
+            'jumlah_jam' => 'required|integer|min:1',
             'deskripsi' => 'nullable|string',
         ]);
-
         $mataPelajaran->update($validated);
-
         return redirect()
             ->route('admin.subject.index')
             ->with('success', 'Data mata pelajaran berhasil diperbarui.');
@@ -68,7 +71,6 @@ class MataPelajaranController extends Controller
     {
         $mataPelajaran = MataPelajaran::findOrFail($id);
         $mataPelajaran->delete();
-
         return redirect()
             ->route('admin.subject.index')
             ->with('success', 'Data mata pelajaran berhasil dihapus.');

@@ -113,7 +113,7 @@
                         </div>
                         <!-- Pagination -->
                         <div class="mt-3">
-                            {{ $tagihan->links() }}
+                            {{ $pembayaran->links() }}
                         </div>
                     </div>
                 </div>

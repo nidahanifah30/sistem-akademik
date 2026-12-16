@@ -58,7 +58,7 @@
                             <div class="card-body">
                                 <div class="row d-flex">
                                     <div class="col-3">
-                                        <i class="ti ti-calendar-check font-36 align-self-center text-dark"></i>
+                                        <i class="ti ti-calendar font-36 align-self-center text-dark"></i>
                                     </div><!--end col-->
                                     <div class="col-12 ms-auto align-self-center">
                                         <h3 class="text-dark my-0 font-22 fw-bold">{{ $persentaseKehadiran ?? 0 }}%</h3>
@@ -74,7 +74,7 @@
                             <div class="card-body">
                                 <div class="row d-flex">
                                     <div class="col-3">
-                                        <i class="ti ti-book-2 font-36 align-self-center text-dark"></i>
+                                        <i class="ti ti-book font-36 align-self-center text-dark"></i>
                                     </div><!--end col-->
                                     <div class="col-12 ms-auto align-self-center">
                                         <h3 class="text-dark my-0 font-22 fw-bold">{{ $totalMapel ?? 0 }}</h3>
@@ -85,37 +85,6 @@
                         </div><!--end card-->                                     
                     </div> <!--end col-->                                                                   
                 </div><!--end row-->
-                <div class="row">
-                    <div class="col-12">
-                        <div class="card">
-                            <div class="card-header">
-                                <div class="row align-items-center">
-                                    <div class="col">                      
-                                        <h4 class="card-title">Perkembangan Nilai Akademik</h4>                      
-                                    </div><!--end col-->
-                                    <div class="col-auto"> 
-                                        <div class="dropdown">
-                                            <a href="#" class="btn btn-sm btn-outline-light dropdown-toggle"
-                                                data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                                Tahun Ini <i class="las la-angle-down ms-1"></i>
-                                            </a>
-                                            <div class="dropdown-menu dropdown-menu-end">
-                                                <a class="dropdown-item" href="#">Semester Ini</a>
-                                                <a class="dropdown-item" href="#">Semester Sebelumnya</a>
-                                                <a class="dropdown-item" href="#">Tahun Ini</a>
-                                            </div>
-                                        </div>               
-                                    </div><!--end col-->
-                                </div>  <!--end row-->                                  
-                            </div><!--end card-header-->
-                            <div class="card-body">
-                                <div class="">
-                                    <div id="ana_dash_1" class="apex-charts"></div>
-                                </div> 
-                            </div><!--end card-body--> 
-                        </div><!--end card-->
-                    </div>
-                </div> 
             </div><!--end col-->                        
         </div><!--end row-->
 
@@ -126,11 +95,6 @@
                         <div class="row align-items-center">
                             <div class="col">
                                 <h4 class="card-title">Jadwal Pelajaran Hari Ini</h4>
-                            </div>
-                            <div class="col-auto">
-                                <a href="#" class="btn btn-sm btn-primary">
-                                    Lihat Semua
-                                </a>
                             </div>
                         </div>
                     </div>
@@ -173,11 +137,6 @@
                             <div class="col">
                                 <h4 class="card-title">Nilai Terbaru</h4>
                             </div>
-                            <div class="col-auto">
-                                <a href="#" class="btn btn-sm btn-primary">
-                                    Lihat Semua
-                                </a>
-                            </div>
                         </div>
                     </div>
                     <div class="card-body">
@@ -187,8 +146,10 @@
                                     <tr>
                                         <th>No</th>
                                         <th>Mata Pelajaran</th>
-                                        <th>Jenis Penilaian</th>
-                                        <th>Nilai</th>
+                                        <th>Nilai Tugas</th>
+                                        <th>Nilai UTS</th>
+                                        <th>Nilai UAS</th>
+                                        <th>Nilai Akhir</th>
                                     </tr>
                                 </thead>
                                 <tbody>

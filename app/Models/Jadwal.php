@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Jadwal extends Model
 {
-    protected $table = 'jadwals';
+    protected $table = 'jadwal';
 
     protected $fillable = [
         'kelas_id',

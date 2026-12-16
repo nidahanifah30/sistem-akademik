@@ -27,7 +27,7 @@
                         <p class="text-muted mb-0">Silakan perbarui informasi siswa berikut.</p>
                     </div><!--end card-header-->
                     <div class="card-body">  
-                        <form action="{{ route('admin.student.update', $student->id) }}" method="POST">
+                        <form action="{{ route('admin.student.update', $student->id) }}" method="POST" enctype="multipart/form-data">
                             @csrf
                             @method('PUT')
 
@@ -59,6 +59,59 @@
                                 <div class="col-sm-8">
                                     <input class="form-control @error('nama') is-invalid @enderror" type="text" name="nama" id="nama" value="{{ old('nama', $student->nama) }}" placeholder="Contoh: John Doe">
                                     @error('nama')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                            </div>
+
+                            <!-- Foto Siswa -->
+                            <div class="mb-3 row">
+                                <label for="foto" class="col-sm-2 col-form-label text-end">Foto Siswa</label>
+                                <div class="col-sm-8">
+                                    @if ($student->foto)
+                                        <div class="mb-3">
+                                            <img src="{{ asset('storage/foto-siswa/' . $student->foto) }}"
+                                                alt="Foto {{ $student->nama }}"
+                                                class="rounded border"
+                                                style="width: 120px; height: 120px; object-fit: cover;">
+                                            <p class="text-muted mt-1 mb-0">Foto saat ini</p>
+                                        </div>
+                                    @else
+                                        <p class="text-muted">Belum ada foto.</p>
+                                    @endif
+                                    <input
+                                        class="form-control @error('foto') is-invalid @enderror"
+                                        type="file"
+                                        name="foto"
+                                        id="foto"
+                                        accept=".jpg,.jpeg,.png">
+                                    @error('foto')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                    <small class="text-muted">
+                                        Kosongkan jika tidak ingin mengganti foto.
+                                        Format JPG, JPEG, PNG. Maksimal 2 MB.
+                                    </small>
+                                </div>
+                            </div>
+
+                            <!-- Kelas -->
+                            <div class="mb-3 row">
+                                <label for="kelas_id" class="col-sm-2 col-form-label text-end">
+                                    Kelas
+                                </label>
+                                <div class="col-sm-8">
+                                    <select name="kelas_id" id="kelas_id"
+                                        class="form-select @error('kelas_id') is-invalid @enderror">
+                                        <option value="">-- Pilih Kelas --</option>
+                                        @foreach ($kelas as $item)
+                                            <option value="{{ $item->id }}"
+                                                {{ old('kelas_id', $student->kelas_id) == $item->id ? 'selected' : '' }}>
+                                                {{ $item->nama_kelas }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                    @error('kelas_id')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
                                 </div>

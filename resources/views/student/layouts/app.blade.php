@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
-        @include('admin.layouts.head')
+        @include('student.layouts.head')
     </head>
 
     <body id="body" class="dark-sidebar">
         <!-- leftbar-tab-menu -->
-        @include('admin.layouts.sidebar')
+        @include('student.layouts.sidebar')
         <!-- end leftbar-menu-->
 
         <!-- Top Bar Start -->
-        @include('admin.layouts.navbar')
+        @include('student.layouts.navbar')
         <!-- Top Bar End -->
 
         <div class="page-wrapper">
@@ -20,7 +20,7 @@
                 <!--end Rightbar-->
                 
                 <!--Start Footer-->
-                @include('admin.layouts.footer')
+                @include('student.layouts.footer')
                 <!--end footer-->
             </div>
             <!-- end page content -->
@@ -28,7 +28,7 @@
         <!-- end page-wrapper -->
 
         <!-- Javascript  -->   
-        @include('admin.layouts.script')
+        @include('student.layouts.script')
     </body>
     <!--end body-->
 </html>

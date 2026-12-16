@@ -26,14 +26,17 @@
                         <div class="row align-items-center">
                             <div class="col">
                                 <h4 class="card-title">Daftar Presensi Siswa</h4>
+                                <p class="text-muted mb-0">
+                                    Daftar seluruh presensi siswa yang telah diinput oleh guru.
+                                </p>
                             </div>
                             <div class="col-auto">
-                                <a href="{{ route('admin.attendance.create') }}" class="btn btn-primary btn-sm">
-                                    <i class="las la-plus me-1"></i>Tambah Presensi
+                                <a href="{{ route('admin.attendance.report') }}" class="btn btn-primary btn-sm">
+                                    <i class="las la-chart-bar me-1"></i>Rekap Presensi
                                 </a>
                             </div>
                         </div>
-                    </div><!--end card-header-->
+                    </div>
                     <div class="card-body">
                         <div class="table-responsive">
                             <table class="table" id="datatable_1">
@@ -42,7 +45,9 @@
                                         <th>No</th>
                                         <th>Tanggal</th>
                                         <th>Siswa</th>
-                                        <th>Jadwal / Mapel</th>
+                                        <th>Kelas</th>
+                                        <th>Mata Pelajaran</th>
+                                        <th>Guru</th>
                                         <th>Status Kehadiran</th>
                                         <th>Keterangan</th>
                                         <th>Aksi</th>
@@ -52,7 +57,9 @@
                                     @forelse ($presensiSiswa as $index => $item)
                                         <tr>
                                             <td>{{ $index + 1 }}</td>
-                                            <td>{{ $item->tanggal ? \Carbon\Carbon::parse($item->tanggal)->format('d-m-Y') : '-' }}</td>
+                                            <td>
+                                                {{ $item->tanggal ? \Carbon\Carbon::parse($item->tanggal)->format('d-m-Y') : '-' }}
+                                            </td>
                                             <td>
                                                 @if ($item->siswa)
                                                     {{ $item->siswa->nis }} - {{ $item->siswa->nama }}
@@ -61,15 +68,13 @@
                                                 @endif
                                             </td>
                                             <td>
-                                                @if ($item->jadwal)
-                                                    {{ $item->jadwal->mataPelajaran->nama_mapel ?? '-' }}
-                                                    @if ($item->jadwal->kelas)
-                                                        ({{ $item->jadwal->kelas->nama_kelas }})
-                                                    @endif
-                                                    - {{ $item->jadwal->hari }}
-                                                @else
-                                                    -
-                                                @endif
+                                                {{ $item->jadwal->kelas->nama_kelas ?? '-' }}
+                                            </td>
+                                            <td>
+                                                {{ $item->jadwal->mataPelajaran->nama_mapel ?? '-' }}
+                                            </td>
+                                            <td>
+                                                {{ $item->jadwal->guru->nama ?? '-' }}
                                             </td>
                                             <td>
                                                 @if ($item->status_kehadiran == 'hadir')
@@ -86,18 +91,27 @@
                                             </td>
                                             <td>{{ $item->keterangan ?? '-' }}</td>
                                             <td class="text-center">
-                                                <form action="{{ route('admin.attendance.destroy', $item->id) }}" method="POST" id="delete-form-{{ $item->id }}" class="d-inline">
-                                                    <a href="{{ route('admin.attendance.show', $item->id) }}" class="btn btn-info btn-sm">Lihat</a>
-                                                    <a href="{{ route('admin.attendance.edit', $item->id) }}" class="btn btn-sm btn-warning">Ubah</a>
+                                                <a href="{{ route('admin.attendance.show', $item->id) }}"
+                                                    class="btn btn-info btn-sm">Lihat</a>
+                                                <a href="{{ route('admin.attendance.edit', $item->id) }}"
+                                                    class="btn btn-warning btn-sm">Ubah</a>
+                                                <form action="{{ route('admin.attendance.destroy', $item->id) }}"
+                                                    method="POST"
+                                                    id="delete-form-{{ $item->id }}"
+                                                    class="d-inline">
                                                     @csrf
                                                     @method('DELETE')
-                                                    <button type="button" class="btn btn-sm btn-danger" onclick="confirmDelete({{ $item->id }})">Hapus</button>
+                                                    <button type="button"
+                                                        class="btn btn-danger btn-sm"
+                                                        onclick="confirmDelete({{ $item->id }})">
+                                                        Hapus
+                                                    </button>
                                                 </form>
                                             </td>
                                         </tr>
                                     @empty
                                         <tr>
-                                            <td colspan="7" class="text-center">
+                                            <td colspan="9" class="text-center">
                                                 Belum ada data presensi siswa.
                                             </td>
                                         </tr>

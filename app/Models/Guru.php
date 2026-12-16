@@ -9,12 +9,13 @@ use App\Models\Jadwal;
 
 class Guru extends Model
 {
-    protected $table = 'gurus';
+    protected $table = 'guru';
 
     protected $fillable = [
         'user_id',
         'nip',
         'nama',
+        'foto',
         'jenis_kelamin',
         'alamat',
         'no_telepon',

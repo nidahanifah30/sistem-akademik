@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Http\Controllers\Controller;
 use App\Models\PembayaranSpp;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
 
 class PembayaranSppController extends Controller
 {
@@ -35,21 +35,26 @@ class PembayaranSppController extends Controller
             'tahun' => 'nullable|integer|min:2020|max:2100',
             'status' => 'nullable|in:settlement,pending,expire,cancel,deny,refund',
         ]);
-
         // Query dasar transaksi pembayaran
         $query = PembayaranSpp::with('tagihanSpp.siswa');
-        // Filter bulan transaksi
-        if (!empty($validated['bulan'])) {
-            $query->whereMonth('created_at', $validated['bulan']);
+
+        // Filter berdasarkan periode tagihan SPP
+        if (!empty($validated['bulan']) || !empty($validated['tahun'])) {
+            $query->whereHas('tagihanSpp', function ($q) use ($validated) {
+                if (!empty($validated['bulan'])) {
+                    $q->where('bulan', $validated['bulan']);
+                }
+                if (!empty($validated['tahun'])) {
+                    $q->where('tahun', $validated['tahun']);
+                }
+            });
         }
-        // Filter tahun transaksi
-        if (!empty($validated['tahun'])) {
-            $query->whereYear('created_at', $validated['tahun']);
-        }
+
         // Filter status pembayaran
         if (!empty($validated['status'])) {
             $query->where('transaction_status', $validated['status']);
         }
+
         // Data transaksi berdasarkan filter
         $pembayaran = (clone $query)
             ->latest()

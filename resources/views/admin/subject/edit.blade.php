@@ -27,7 +27,7 @@
                         <p class="text-muted mb-0">Silakan perbarui informasi mata pelajaran berikut.</p>
                     </div><!--end card-header-->
                     <div class="card-body">  
-                        <form action="{{ route('admin.subject.update', $subject->id) }}" method="POST">
+                        <form action="{{ route('admin.subject.update', $mataPelajaran->id) }}" method="POST">
                             @csrf
                             @method('PUT')
 
@@ -35,7 +35,7 @@
                             <div class="mb-3 row">
                                 <label for="kode_mapel" class="col-sm-2 col-form-label text-end">Kode Mapel</label>
                                 <div class="col-sm-8">
-                                    <input class="form-control @error('kode_mapel') is-invalid @enderror" type="text" name="kode_mapel" id="kode_mapel" value="{{ old('kode_mapel', $subject->kode_mapel) }}" placeholder="Contoh: MTK-01">
+                                    <input class="form-control @error('kode_mapel') is-invalid @enderror" type="text" name="kode_mapel" id="kode_mapel" value="{{ old('kode_mapel', $mataPelajaran->kode_mapel) }}" placeholder="Contoh: MTK-01">
                                     @error('kode_mapel')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
@@ -46,7 +46,7 @@
                             <div class="mb-3 row">
                                 <label for="nama_mapel" class="col-sm-2 col-form-label text-end">Nama Mata Pelajaran</label>
                                 <div class="col-sm-8">
-                                    <input class="form-control @error('nama_mapel') is-invalid @enderror" type="text" name="nama_mapel" id="nama_mapel" value="{{ old('nama_mapel', $subject->nama_mapel) }}" placeholder="Contoh: Matematika">
+                                    <input class="form-control @error('nama_mapel') is-invalid @enderror" type="text" name="nama_mapel" id="nama_mapel" value="{{ old('nama_mapel', $mataPelajaran->nama_mapel) }}" placeholder="Contoh: Matematika">
                                     @error('nama_mapel')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
@@ -57,7 +57,7 @@
                             <div class="mb-3 row">
                                 <label for="jumlah_jam" class="col-sm-2 col-form-label text-end">Jumlah Jam</label>
                                 <div class="col-sm-8">
-                                    <input class="form-control @error('jumlah_jam') is-invalid @enderror" type="number" name="jumlah_jam" id="jumlah_jam" min="1" value="{{ old('jumlah_jam', $subject->jumlah_jam) }}" placeholder="Contoh: 4">
+                                    <input class="form-control @error('jumlah_jam') is-invalid @enderror" type="number" name="jumlah_jam" id="jumlah_jam" min="1" value="{{ old('jumlah_jam', $mataPelajaran->jumlah_jam) }}" placeholder="Contoh: 4">
                                     @error('jumlah_jam')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
@@ -68,7 +68,7 @@
                             <div class="mb-3 row">
                                 <label for="deskripsi" class="col-sm-2 col-form-label text-end">Deskripsi</label>
                                 <div class="col-sm-8">
-                                    <textarea class="form-control @error('deskripsi') is-invalid @enderror" name="deskripsi" id="deskripsi" rows="3" placeholder="Masukkan deskripsi mata pelajaran (opsional)">{{ old('deskripsi', $subject->deskripsi) }}</textarea>
+                                    <textarea class="form-control @error('deskripsi') is-invalid @enderror" name="deskripsi" id="deskripsi" rows="3" placeholder="Masukkan deskripsi mata pelajaran (opsional)">{{ old('deskripsi', $mataPelajaran->deskripsi) }}</textarea>
                                     @error('deskripsi')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror

@@ -22,8 +22,7 @@ return new class extends Migration
                 'lunas'
             ])->default('belum_bayar');
             $table->timestamps();
-            // Satu siswa hanya memiliki satu tagihan
-            // untuk setiap bulan dan tahun.
+            // Satu siswa hanya memiliki satu tagihan untuk setiap bulan dan tahun.
             $table->unique(
                 ['siswa_id', 'bulan', 'tahun'],
                 'tagihan_spp_siswa_periode_unique'
