@@ -24,8 +24,6 @@
                             <li class="menu-item"><a href="{{ route('about') }}">Profil Sekolah</a></li>
                             <li class="menu-item"><a href="{{ route('academic') }}">Akademik</a>
                             </li>
-                            <li class="menu-item"><a href="{{ route('news') }}">Berita & Pengumuman</a>
-                            </li>
                             <li class="menu-item"><a href="{{ route('teacher') }}">Tenaga Pendidik</a>
                             </li>
                             <li class="menu-item"><a href="{{ route('contact') }}">Kontak</a></li>
