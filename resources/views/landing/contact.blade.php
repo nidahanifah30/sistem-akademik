@@ -2,7 +2,7 @@
 @section('content')
     <main>
         <!--======  Start Page Hero Section  ======-->
-        <section class="page-hero bg_cover p-r z-1" style="background-image: url({{ asset('landing/images/innerpage/bg/page-bg.jpg') }});">
+        <section class="page-hero bg_cover p-r z-1" style="background-image: url({{ asset('landing/images/innerpage/bg/ruang.png') }});">
             <div class="container">
                 <div class="row justify-content-center">
                     <div class="col-lg-10">
@@ -75,8 +75,20 @@
                 <div class="row justify-content-center">
                     <div class="col-xl-6 col-lg-10">
                         <!--=== Map Box ===-->
-                        <div class="map-box mb-5 mb-xl-0" data-aos="fade-up" data-aos-duration="1300">
-                            <iframe src="https://www.google.com/maps/embed?pb=!1m10!1m8!1m3!1d96777.16150026117!2d-74.00840582560909!3d40.71171357405996!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sbd!4v1706508986625!5m2!1sen!2sbd" loading="lazy"></iframe>
+                        <div class="map-box mb-5 mb-xl-0"
+                            data-aos="fade-up"
+                            data-aos-duration="1300">
+
+                            <iframe
+                                src="https://www.google.com/maps?q=-6.9882802548149,110.43559954292&output=embed"
+                                width="100%"
+                                height="800"
+                                style="border:0;"
+                                allowfullscreen=""
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+
                         </div>
                     </div>
                     <div class="col-xl-6 col-lg-10">
